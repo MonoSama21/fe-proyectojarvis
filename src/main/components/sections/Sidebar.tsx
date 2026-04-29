@@ -38,63 +38,72 @@ const Sidebar = () => {
 
     const optionsSidebar: SidebarOption[] = [
         {
-            to: "/dashboard/home",
-            label: "Home",
+             to: "/dashboard/home",
+             label: "Home",
+             icon: (
+                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                 </svg>
+             )
+         },
+        // {
+        //     to: "/dashboard/usuarios",
+        //     label: "Usuarios",
+        //     icon: (
+        //         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        //             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        //         </svg>
+        //     )
+        // },
+        // {
+        //     to: "/dashboard/personal",
+        //     label: "Personal",
+        //     icon: (
+        //         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        //             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        //         </svg>
+        //     )
+        // },
+        // {
+        //     to: "/dashboard/asistencia",
+        //     label: "Asistencia",
+        //     icon: (
+        //         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        //             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        //         </svg>
+        //     )
+        // },
+        // {
+        //     to: "/dashboard/reporte-asistencia",
+        //     label: "Reporte Asistencia",
+        //     icon: (
+        //         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        //             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        //         </svg>
+        //     )
+        // },
+        {
+            to: "/dashboard/sistema-control",
+            label: "Sistema de Control",
             icon: (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             )
         },
-        {
-            to: "/dashboard/usuarios",
-            label: "Usuarios",
-            icon: (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-            )
-        },
-        {
-            to: "/dashboard/personal",
-            label: "Personal",
-            icon: (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-            )
-        },
-        {
-            to: "/dashboard/asistencia",
-            label: "Asistencia",
-            icon: (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                </svg>
-            )
-        },
-        {
-            to: "/dashboard/reporte-asistencia",
-            label: "Reporte Asistencia",
-            icon: (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-            )
-        },
-        {
-            label: "Datos Maestros",
-            icon: (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6h13M9 10h6m-6 4h6m2 4h2a2 2 0 002-2V5a2 2 0 00-2-2h-2a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-            ),
-            subMenus: [
-                { to: "/dashboard/datos-maestros/cargos", label: "Cargos" },
-                { to: "/dashboard/datos-maestros/distritos", label: "Distritos" },
-                { to: "/dashboard/datos-maestros/instituciones", label: "Instituciones Educativas" }
-            ]
-        }
+        // {
+        //     label: "Datos Maestros",
+        //     icon: (
+        //         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        //             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6h13M9 10h6m-6 4h6m2 4h2a2 2 0 002-2V5a2 2 0 00-2-2h-2a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        //         </svg>
+        //     ),
+        //     subMenus: [
+        //         { to: "/dashboard/datos-maestros/cargos", label: "Cargos" },
+        //         { to: "/dashboard/datos-maestros/distritos", label: "Distritos" },
+        //         { to: "/dashboard/datos-maestros/instituciones", label: "Instituciones Educativas" }
+        //     ]
+        // }
     ];
 
     // Filtrar opciones según el rol del usuario
@@ -111,18 +120,18 @@ const Sidebar = () => {
         <aside className="hidden md:flex w-64 min-h-screen flex-col fixed left-0 top-0 z-40 bg-gradient-to-b from-blue-950 to-blue-900 shadow-2xl" id="sidebar-menu">
 
             {/* Header */}
-            <div className="flex flex-col items-center py-8 px-4 border-b border-white/10" data-testid="sidebar-header">
-                <div className="bg-white rounded-2xl p-2 shadow-lg mb-3">
+            <div className="flex flex-col items-center py-6 px-4 border-b border-white/10" data-testid="sidebar-header">
+                <div className="bg-white rounded-3xl p-1 shadow-lg mb-4">
                     <img
                         id="logo-institucional"
                         data-testid="institutional-logo"
-                        src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1772813164/logoGP_c0bsos.png"
+                        src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777484334/ChatGPT_Image_29_abr_2026_12_38_26_lriroi.png"
                         alt="Logo"
-                        className="w-14 h-14 object-contain"
+                        className="w-42 h-16 object-contain"
                     />
                 </div>
-                <h2 id="titulo-siaqr" data-testid="sidebar-title" className="text-white font-extrabold text-base text-center leading-tight tracking-wide">SIAQR</h2>
-                <p data-testid="sidebar-subtitle" className="text-blue-300 text-xs font-medium text-center mt-0.5">UGEL CHINCHA</p>
+                <h2 id="titulo-siaqr" data-testid="sidebar-title" className="text-white font-extrabold text-lg text-center leading-tight tracking-wide">SOBITEC</h2>
+                <p data-testid="sidebar-subtitle" className="text-blue-200 text-xs font-semibold text-center mt-1">PERÚ</p>
             </div>
 
             {/* Navegación */}

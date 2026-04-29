@@ -13,7 +13,7 @@ const Header: React.FC = () => {
             {/* Lado izquierdo - título de página (opcional) */}
             <div className="hidden md:flex items-center gap-2">
                 <div className="w-1 h-5 bg-blue-700 rounded-full"></div>
-                <span className="text-gray-500 text-sm font-medium">Sistema de Control de Asistencia - SIAQR UGEL</span>
+                <span className="text-gray-500 text-sm font-medium">Sistema de Control de Maquinarias - SOBITEC</span>
             </div>
 
             {/* Mobile - logo/nombre del sistema */}

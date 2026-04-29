@@ -21,10 +21,10 @@ const Home = () => {
                         {/* Encabezado de bienvenida */}
                         <div className="bg-gradient-to-r from-blue-900 to-blue-700 px-8 py-10 text-white text-center">
                             <h1 className="text-2xl md:text-4xl font-extrabold tracking-wide drop-shadow mb-3" id="welcome-title">
-                                BIENVENIDO {displayName.toUpperCase()} — SIAQR UGEL CHINCHA
+                                BIENVENIDO {displayName.toUpperCase()} — SOBITEC PERÚ
                             </h1>
                             <p className="text-blue-200 text-base md:text-lg font-medium" id="system-description">
-                                Controle las entradas y salidas de los trabajadores
+                                Controle las maquinarias agrícolas
                             </p>
                         </div>
 
@@ -32,7 +32,7 @@ const Home = () => {
                         <div className="p-6 md:p-8">
                             <div className="relative w-full rounded-xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 object-cover" style={{ height: '550px' }}>
                                 <img
-                                    src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1772813163/fondo_c5fpdp.jpg"
+                                    src="https://sobitecperu.com/wp-content/uploads/2025/06/IMG_9769-scaled-1000x563.jpg"
                                     alt="Foto de la UGEL Chincha"
                                     className="w-full h-full object-cover object-[center_90%]"
                                     

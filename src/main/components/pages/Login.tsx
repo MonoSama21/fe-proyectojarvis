@@ -53,29 +53,30 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
     <div
       className="min-h-screen flex flex-col md:flex-row"
       style={{
-        backgroundImage: `url('https://res.cloudinary.com/dvrsdqsl1/image/upload/v1772813163/fondo_c5fpdp.jpg')`,
+        backgroundImage: `url('https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777484283/IMG_9769-scaled-1000x563_cykyyt.jpg')`,
         backgroundSize: 'cover',
         backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'top left',
+        backgroundPosition: 'left',
       }}
     >
       {/* Panel izquierdo desktop - información institucional */}
-      <div className="hidden md:flex md:flex-1 items-center justify-center bg-blue-950/70 backdrop-blur-sm">
+      <div className="hidden md:flex md:flex-1 items-center justify-center bg-blue-950/60 backdrop-blur-none">
         <div className="text-center px-12">
-          <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1772813164/logoGP_c0bsos.png" alt="Logo UGEL" className="w-36 h-36 object-contain mx-auto mb-8 drop-shadow-2xl" />
+          <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777484334/ChatGPT_Image_29_abr_2026_12_38_26_lriroi.png" alt="Logo UGEL" className="w-104 object-contain mx-auto mb-8 drop-shadow-2xl" />
           <h1 className="text-white font-extrabold text-4xl leading-tight mb-4 drop-shadow-lg">
-            SIAQR UGEL<br />CHINCHA
+            SOBITEC<br />PERÚ
           </h1>
           <p className="text-blue-200 text-lg font-medium mb-8">
-            Sistema de Asistencia con<br />Código QR
+            Sistema de Control de<br />Maquinarias Agricolas
           </p>
-          <div className="flex items-center justify-center gap-3 bg-white/10 rounded-2xl px-6 py-4 border border-white/20">
+          <div className="flex items-center justify-center gap-3 bg-white/10 rounded-2xl px-6 py-4 border border-white/20 w-fit mx-auto">
             <svg className="w-6 h-6 text-blue-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
             <span className="text-blue-100 text-sm">Acceso seguro y controlado</span>
           </div>
         </div>
+        
       </div>
 
       {/* Panel derecho - formulario */}
@@ -83,13 +84,13 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
         <div className="w-full max-w-[95vw] md:max-w-[440px] p-6 md:p-12">
 
           {/* Logo solo en mobile */}
-          <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1772813164/logoGP_c0bsos.png" alt="Logo" className="w-24 h-24 object-contain mx-auto mb-6 md:hidden drop-shadow-lg" />
+          <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777484334/ChatGPT_Image_29_abr_2026_12_38_26_lriroi.png" alt="Logo" className="w-24 h-24 object-contain mx-auto mb-6 md:hidden drop-shadow-lg" />
 
           {/* Header del formulario */}
           <div className="mb-8 text-center md:text-left">
             <div className="hidden md:flex items-center gap-3 mb-2">
-              <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1772813164/logoGP_c0bsos.png" alt="Logo" className="w-10 h-10 object-contain" />
-              <span className="text-blue-800 font-bold text-sm uppercase tracking-widest">UGEL Chincha</span>
+              <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777484334/ChatGPT_Image_29_abr_2026_12_38_26_lriroi.png" alt="Logo" className="w-10 h-10 object-contain" />
+              <span className="text-blue-800 font-bold text-sm uppercase tracking-widest">SOBITEC PERÚ</span>
             </div>
             <h2 className="text-3xl font-extrabold text-blue-900 mb-2">Bienvenido</h2>
             <p className="text-gray-500 text-sm">Ingresa tus credenciales para acceder al sistema</p>

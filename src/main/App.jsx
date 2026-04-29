@@ -15,6 +15,7 @@ import ReporteAsistencia from './components/pages/ReporteAsistencia'
 import Cargos from './components/pages/DatosMaestros/Cargos'
 import Distritos from './components/pages/DatosMaestros/Distritos'
 import InstitucionesEducativas from './components/pages/DatosMaestros/InstitucionesEducativas'
+import SistemaControl from './components/pages/SistemaControl'
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem('authToken'))
@@ -95,6 +96,15 @@ function App() {
             element={
               <ProtectedRoute>
                 <ReporteAsistencia />
+              </ProtectedRoute>
+            } 
+          />
+
+          <Route 
+            path="/dashboard/sistema-control" 
+            element={
+              <ProtectedRoute>
+                <SistemaControl />
               </ProtectedRoute>
             } 
           />
