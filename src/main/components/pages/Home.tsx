@@ -32,6 +32,7 @@ const Home = () => {
                             </p>
                         </div>
 
+
                         {/* Foto de la UGEL */}
                         <div className="p-6 md:p-8">
                             <div className="relative w-full rounded-xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 object-cover" style={{ height: '550px' }}>
