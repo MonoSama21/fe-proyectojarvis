@@ -8,6 +8,7 @@ interface Mission {
   description: string;
   color: 'red' | 'blue' | 'yellow';
   icon: string;
+  url: string;
 }
 
 const MISSIONS: Mission[] = [
@@ -16,6 +17,7 @@ const MISSIONS: Mission[] = [
     title: 'TRABAJO EN ALTURA',
     description: '¡Evita caídas!',
     color: 'red',
+    url: 'https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778137882/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_7_u1p7a0.png',
     icon: '🔴'
   },
   {
@@ -23,6 +25,7 @@ const MISSIONS: Mission[] = [
     title: 'TRABAJOS EN VÍA PÚBLICA',
     description: '¡Cuida tu entorno!',
     color: 'blue',
+    url: 'https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778137882/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_8_oq9u0d.png',
     icon: '🔵'
   },
   {
@@ -30,6 +33,7 @@ const MISSIONS: Mission[] = [
     title: 'ENERGÍAS PELIGROSAS',
     description: '¡Controla la energía!',
     color: 'yellow',
+    url: 'https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778137882/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_9_v2y1jn.png',
     icon: '🟡'
   }
 ];
@@ -83,7 +87,7 @@ export function MissionSelection() {
               onClick={() => handleMissionSelect(mission.id)}
             >
               <div className="mission-pokeball">
-                <div className={`pokeball pokeball-${mission.color}`} />
+                <img src={mission.url} alt={mission.title} className={`pokeball pokeball-${mission.color}`}/>
               </div>
               <div className="mission-content-card">
                 <h3 className="mission-number">MISIÓN {mission.id}</h3>

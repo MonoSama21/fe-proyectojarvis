@@ -402,9 +402,12 @@ export function MissionQuiz() {
 
       {/* Header */}
       <div className={`quiz-header quiz-header-${getMissionColor()}`}>
+        
+        {/*
         <button className="btn-back-quiz" onClick={handleBack}>
           ←
         </button>
+         */}
         <div className="quiz-header-title">
           <span className="quiz-mission-number">{currentQuestionIndex + 1}. PREGUNTAS IPERC</span>
           <span className="quiz-mission-name">{MISSION_TITLES[mission]}</span>
@@ -471,9 +474,11 @@ export function MissionQuiz() {
 
       {/* Buttons */}
       <div className="quiz-buttons">
+        {/* 
         <button className="btn-back-large" onClick={handlePrevious} disabled={currentQuestionIndex === 0}>
           ATRÁS
         </button>
+        */}
         {!answered ? (
           <button className="btn-next-large" onClick={handleSubmitAnswer} disabled={!selectedAnswer}>
             RESPONDER

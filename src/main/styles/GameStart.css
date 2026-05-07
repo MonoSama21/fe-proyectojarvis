@@ -27,7 +27,7 @@
 /* Contenedor principal */
 .game-start-container {
   min-height: 100vh;
-  background: url('https://i.blogs.es/d3832e/pokemon-laboratorio-oak/1366_2000.webp') center/cover no-repeat fixed;
+  background: url('https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778136420/FGDFGFDGFDG_alncnb.png') center/cover no-repeat fixed;
   background-attachment: fixed;
   display: flex;
   align-items: center;
@@ -64,7 +64,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.1);
   pointer-events: none;
 }
 
@@ -95,7 +95,8 @@
 /* Header con logo */
 .header-section {
   background: transparent;
-  padding: 20px 20px;
+  padding: 20px;
+  padding-top: 0px;
   text-align: center;
   border-bottom: none;
 }
@@ -164,7 +165,7 @@
   gap: 20px;
   padding: 25px 30px;
   align-items: center;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.60);
   border-radius: 20px;
   box-shadow: var(--shadow-lg);
   margin: 0 20px 20px 20px;
@@ -443,7 +444,7 @@
   }
 
   .character-section {
-    min-height: 250px;
+    min-height: 10px;
   }
 
   .character-image {
@@ -543,7 +544,7 @@
 .footer-brand {
   font-family: 'Press Start 2P', cursive;
   font-size: 0.7rem;
-  color: var(--pokemon-yellow);
+
   text-shadow: 1px 1px 0 var(--pokemon-dark);
   font-weight: bold;
 }

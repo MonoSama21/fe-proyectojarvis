@@ -20,7 +20,7 @@
 /* Contenedor principal */
 .mission-selection-container {
   min-height: 100vh;
-  background: url('https://i.blogs.es/d3832e/pokemon-laboratorio-oak/1366_2000.webp') center/cover no-repeat fixed;
+  background: url('https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778136420/FGDFGFDGFDG_alncnb.png') center/cover no-repeat fixed;
   background-attachment: fixed;
   display: flex;
   flex-direction: column;
@@ -38,7 +38,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.1);
   pointer-events: none;
   z-index: 0;
 }
@@ -223,27 +223,24 @@
 }
 
 .pokeball {
-  width: 80px;
-  height: 80px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   position: relative;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
   animation: bounce 2s infinite;
 }
 
 .pokeball-red {
-  background: linear-gradient(180deg, var(--pokemon-red) 0%, var(--pokemon-red) 50%, white 50%, white 100%);
-  border: 3px solid var(--pokemon-dark);
+  background: radial-gradient(circle at 30% 30%, var(--pokemon-red) 0%, var(--pokemon-red) 50%, white 50%, white 100%);
 }
 
 .pokeball-blue {
-  background: linear-gradient(180deg, var(--pokemon-blue) 0%, var(--pokemon-blue) 50%, white 50%, white 100%);
-  border: 3px solid var(--pokemon-dark);
+  background: radial-gradient(circle at 30% 30%, var(--pokemon-blue) 0%, var(--pokemon-blue) 50%, white 50%, white 100%);
 }
 
 .pokeball-yellow {
-  background: conic-gradient(from 0deg, var(--pokemon-yellow) 0deg 120deg, white 120deg 240deg, var(--pokemon-red) 240deg);
-  border: 3px solid var(--pokemon-dark);
+  background: radial-gradient(circle at 30% 30%, var(--pokemon-yellow) 0%, var(--pokemon-yellow) 50%, white 50%, white 100%);
 }
 
 .pokeball::before {
@@ -324,6 +321,7 @@
   padding: 15px 20px;
   max-width: 300px;
   position: relative;
+  margin-bottom: 95px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../styles/GameStart.css';
 import pikasst from '../../assets/img/pikasst.svg';
+import { color } from 'html2canvas/dist/types/css/types/color';
 
 export function GameStart() {
   const navigate = useNavigate();
@@ -177,11 +178,13 @@ export function GameStart() {
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="footer-section">
-          <p className="footer-text">Desarrollado por <span className="footer-brand">DEVQORA</span> © 2026</p>
-        </div>
+      
+     
       </div>
+         {/* Footer */}
+        <div className="footer-section">
+          <p className="footer-text">Desarrollado por <span style={ { color: 'yellow', fontWeight: 'bold' } }>DEVQORA</span> © 2026</p>
+        </div>
     </div>
   );
 }
