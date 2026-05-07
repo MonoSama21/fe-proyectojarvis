@@ -112,9 +112,9 @@ export function MissionSelection() {
       </div>
 
       {/* Footer */}
-      <div className="footer-section">
-        <p className="footer-text">Desarrollado por <span className="footer-brand">DEVQORA</span> © 2026</p>
-      </div>
+        <div className="footer-section">
+          <p className="footer-text">Desarrollado por <span style={ { color: 'yellow', fontWeight: 'bold' } }>DEVQORA</span> © 2026</p>
+        </div>
     </div>
   );
 }

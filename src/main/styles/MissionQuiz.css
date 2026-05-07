@@ -20,7 +20,7 @@
 /* Contenedor principal */
 .mission-quiz-container {
   min-height: 100vh;
-  background: url('https://i.blogs.es/d3832e/pokemon-laboratorio-oak/1366_2000.webp') center/cover no-repeat fixed;
+  background: url('https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778136420/FGDFGFDGFDG_alncnb.png') center/cover no-repeat fixed;
   background-attachment: fixed;
   display: flex;
   flex-direction: column;
@@ -38,7 +38,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.1);
   pointer-events: none;
   z-index: 0;
 }
@@ -70,7 +70,7 @@
   padding: 15px 20px;
   border-radius: 12px;
   margin-bottom: 15px;
-  margin-top: 20px;
+  margin-top: 110px;
   display: flex;
   align-items: center;
   gap: 15px;

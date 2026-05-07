@@ -1,789 +1,609 @@
-/* ========================================
-   MISSION RESULTS - STYLES
-   ======================================== */
+/* Importar fuente */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-.mission-results-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #0051BA 0%, #1a3a5c 100%);
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  font-family: 'Press Start 2P', cursive;
-  color: #000;
-  overflow-x: hidden;
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+  --pokemon-red: #FF0000;
+  --pokemon-yellow: #FFDE00;
+  --pokemon-blue: #0051BA;
+  --pokemon-dark-blue: #063866;
+  --pokemon-white: #FFFFFF;
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.35);
 }
 
-/* Company Logo */
+/* =========================================
+   BASE
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.mission-results-container {
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    url('https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778136420/FGDFGFDGFDG_alncnb.png')
+    center/cover no-repeat fixed;
+
+  position: relative;
+
+  padding: 14px 16px 70px;
+}
+
+.mission-results-container::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0,0,0,0.12);
+
+  z-index: 0;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
 .company-logo-container-results {
-  position: fixed;
-  top: 15px;
-  right: 15px;
-  z-index: 100;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+
+  top: 14px;
+  left: 14px;
+
+  z-index: 10;
+
+  background: rgba(255,255,255,0.96);
+
+  padding: 10px 16px;
+
+  border-radius: 12px;
+
+  border: 2px solid rgba(0,0,0,0.4);
+
+  box-shadow: var(--shadow-lg);
 }
 
 .company-logo-results {
-  max-width: 100%;
-  height: auto;
+  height: 44px;
+  display: block;
 }
 
-/* Results Wrapper */
+/* =========================================
+   WRAPPER
+========================================= */
+
 .results-wrapper {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  max-width: 1400px;
-  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns: 500px 1fr;
+
+  gap: 18px;
+
+  align-items: stretch;
+
   width: 100%;
-  padding: 42px 32px 28px;
+
+  height: calc(100vh - 95px);
+
+  margin-top: 64px;
 }
 
-/* ========================================
-   LEFT SECTION - RESULT
-   ======================================== */
+/* =========================================
+   COLUMNA IZQUIERDA
+========================================= */
 
 .results-left-section {
+  height: 100%;
+}
+
+/* =========================================
+   CARD POKEMON
+========================================= */
+
+.pokemon-result-card {
+  height: 100%;
+
+  background:
+    linear-gradient(
+      180deg,
+      #0f5fa8 0%,
+      #0a4d89 50%,
+      #063866 100%
+    );
+
+  border-radius: 28px;
+
+  border: 3px solid rgba(255,255,255,0.15);
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.45),
+    inset 0 0 20px rgba(255,255,255,0.08);
+
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   PERSONAJE
+========================================= */
+
+.pokemon-character-container {
+  position: relative;
+
+  width: 100%;
+  flex: 1;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
+  min-height: 280px;
+}
+
+.pokemon-character {
   width: 100%;
+  max-width: 340px;
+
+  object-fit: contain;
+
+  animation: floatPokemon 3s ease-in-out infinite;
+
+  filter:
+    drop-shadow(
+      0 12px 20px rgba(0,0,0,0.4)
+    );
 }
 
-.felicitaciones-section {
-  background: white;
-  border-radius: 20px;
-  padding: 18px 24px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-  text-align: center;
-  max-width: 860px;
-  width: 100%;
-}
+@keyframes floatPokemon {
 
-.felicitaciones-title {
-  font-size: 20px;
-  color: #FF0000;
-  margin: 0 0 4px;
-  text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.3);
-  letter-spacing: 2px;
-}
-
-.felicitaciones-subtitle {
-  font-size: 10px;
-  color: #666;
-  margin: 0 0 10px;
-}
-
-/* Character Celebration */
-.character-celebration {
-  margin: 8px 0 10px;
-  display: flex;
-  justify-content: center;
-}
-
-.pikachu-celebration {
-  max-width: 92px;
-  height: auto;
-  animation: bounce 1s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
+  0%,100% {
+    transform: translateY(0px);
   }
+
   50% {
-    transform: translateY(-20px);
+    transform: translateY(-10px);
   }
 }
 
-/* Score Box */
-.score-box {
-  background: linear-gradient(135deg, #0051BA 0%, #1a3a5c 100%);
-  border-radius: 15px;
-  padding: 10px;
-  margin: 12px 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+/* =========================================
+   OVERLAYS
+========================================= */
+
+.pokemon-overlay {
+  position: absolute;
+  z-index: 5;
 }
 
-.score-item {
-  background: white;
-  border-radius: 10px;
-  padding: 8px 10px;
+/* =========================================
+   TITULO
+========================================= */
+
+.top-message {
+  top: 0;
+
+  width: 100%;
+
+  text-align: center;
+
+  color: white;
+}
+
+.top-message h2 {
+  font-size: 22px;
+
+  font-weight: 900;
+
+  margin-bottom: 6px;
+
+  text-shadow:
+    0 4px 10px rgba(0,0,0,0.5);
+}
+
+.top-message p {
+  font-size: 12px;
+
+  opacity: 0.9;
+}
+
+/* =========================================
+   BADGE
+========================================= */
+
+.badge-level {
+  top: 88px;
+  right: 8px;
+
+  background: #ffde00;
+
+  color: #222;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  box-shadow:
+    0 5px 14px rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   SCORE CARD
+========================================= */
+
+.score-card {
+  bottom: 22px;
+
+  width: 78%;
+
+  background: rgba(0,0,0,0.4);
+
+  border:
+    2px solid rgba(255,255,255,0.1);
+
+  border-radius: 18px;
+
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  justify-content: space-around;
+
+  padding: 16px;
+
+  color: white;
+}
+
+.score-card div {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.score-label {
-  font-size: 9px;
-  color: #666;
+.score-card span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.score-card strong {
+  margin-top: 4px;
+
+  font-size: 18px;
+
+  color: #7CFF00;
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.pokemon-status {
+  margin-top: 0px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #149b2e,
+      #1db954
+    );
+
+  border-radius: 18px;
+
+  padding: 8px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pokemon-status.failed {
+  background:
+    linear-gradient(
+      90deg,
+      #9d1010,
+      #ff2d2d
+    );
+}
+
+.pokemon-status-icon {
+  font-size: 28px;
+}
+
+.pokemon-status h3 {
+  color: white;
+
+  font-size: 18px;
+
   margin-bottom: 4px;
 }
 
-.score-value {
-  font-size: 18px;
-  color: #FF0000;
-  font-weight: bold;
+.pokemon-status p {
+  color: rgba(255,255,255,0.9);
+
+  font-size: 12px;
 }
 
-.score-percentage {
-  font-size: 18px;
-  color: #0051BA;
-  font-weight: bold;
+/* =========================================
+   MISION
+========================================= */
+
+.mission-box-pokemon {
+  margin-top: 12px;
+
+  background:
+    rgba(255,255,255,0.08);
+
+  border-radius: 18px;
+
+  padding: 4px;
+
+  text-align: center;
 }
 
-/* Status Badge */
-.status-badge {
-  border-radius: 15px;
-  padding: 10px 12px;
-  margin: 12px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
-  font-weight: bold;
-}
+.mission-box-pokemon span {
+  color: rgba(255,255,255,0.7);
 
-.status-badge.approved {
-  background: linear-gradient(135deg, #00C851 0%, #00A040 100%);
-  color: white;
-}
-
-.status-badge.not-approved {
-  background: linear-gradient(135deg, #FF4444 0%, #CC0000 100%);
-  color: white;
-}
-
-.status-icon {
-  font-size: 22px;
-}
-
-.status-text {
   font-size: 11px;
-  letter-spacing: 1px;
 }
 
-.status-subtitle {
-  font-size: 8px;
-  opacity: 0.9;
-  margin-top: 2px;
+.mission-box-pokemon h2 {
+  margin-top: 8px;
+
+  color: #FFD93D;
+
+  font-size: 16px;
+
+  font-weight: 800;
 }
 
-/* Mission Completed */
-.mission-completed {
-  margin: 12px 0;
-  padding: 8px 10px;
-  background: #f5f5f5;
-  border-radius: 10px;
-}
+/* =========================================
+   BOTONES
+========================================= */
 
-.mission-completed-text {
-  font-size: 9px;
-  color: #666;
-  margin: 0 0 5px;
-}
-
-.mission-completed-name {
-  font-size: 10px;
-  color: #FF0000;
-  margin: 0;
-  font-weight: bold;
-}
-
-/* Buttons */
-.results-buttons {
+.pokemon-buttons {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 12px 0 8px;
+
+  gap: 10px;
+
+  margin-top: 12px;
 }
 
-.btn-summary,
-.btn-download {
-  padding: 8px 14px;
-  font-size: 9px;
-  font-family: 'Press Start 2P', cursive;
+.pokemon-btn {
+  flex: 1;
+
   border: none;
-  border-radius: 8px;
+
+  border-radius: 14px;
+
+  padding: 14px;
+
   cursor: pointer;
-  font-weight: bold;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  transition: 0.3s;
 }
 
-.btn-summary {
-  background: #0051BA;
+.pokemon-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pokemon-btn.summary {
+  background:
+    linear-gradient(
+      180deg,
+      #3b82f6,
+      #1d4ed8
+    );
+
   color: white;
 }
 
-.btn-summary:hover {
-  background: #003d8b;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 81, 186, 0.4);
+.pokemon-btn.certificate {
+  background:
+    linear-gradient(
+      180deg,
+      #FFD93D,
+      #F59E0B
+    );
+
+  color: #1f2937;
 }
 
-.btn-download {
-  background: #00C851;
-  color: white;
-}
-
-.btn-download:hover:not(.disabled) {
-  background: #00A040;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 200, 81, 0.4);
-}
-
-.btn-download.disabled {
-  background: #ccc;
-  cursor: not-allowed;
+.pokemon-btn.disabled {
   opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.btn-back-home {
-  background: #FF8C00;
+/* =========================================
+   HOME BTN
+========================================= */
+
+.pokemon-home-btn {
+  width: 100%;
+
+  margin-top: 12px;
+
+  border:
+    2px solid rgba(255,255,255,0.15);
+
+  background:
+    rgba(255,255,255,0.08);
+
   color: white;
-  border: none;
-  padding: 8px 14px;
-  font-size: 9px;
-  font-family: 'Press Start 2P', cursive;
-  border-radius: 8px;
+
+  border-radius: 14px;
+
+  padding: 14px;
+
+  font-size: 12px;
+  font-weight: 800;
+
   cursor: pointer;
-  font-weight: bold;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
+
+  transition: 0.3s;
 }
 
-.btn-back-home:hover {
-  background: #e67e00;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+.pokemon-home-btn:hover {
+  background:
+    rgba(255,255,255,0.14);
 }
 
-/* ========================================
-   RIGHT SECTION - CERTIFICATE
-   ======================================== */
+/* =========================================
+   PDF SECTION
+========================================= */
 
 .results-right-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
+  height: 100%;
 }
 
-/* PDF Preview Container */
 .pdf-preview-container {
-  background: white;
-  border-radius: 10px;
-  padding: 10px;
-  width: 100%;
-  height: 460px;
-  max-width: 1240px;
-  margin: 0 auto;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  height: 100%;
+
   display: flex;
   flex-direction: column;
 }
 
 .pdf-preview-title {
-  font-size: 12px;
-  color: #333;
-  margin: 0 0 8px;
-  text-align: center;
-  font-family: 'Press Start 2P', cursive;
-  letter-spacing: 1px;
+  color: white;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  margin-bottom: 8px;
 }
 
 .pdf-iframe {
   flex: 1;
-  border: 2px solid #8B7500;
-  border-radius: 8px;
+
   width: 100%;
-  height: 100%;
-}
 
-.pdf-loading {
-  font-size: 12px;
-  color: #0051BA;
-  text-align: center;
-  padding: 12px;
-  background: white;
-  border-radius: 10px;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-/* Certificado HTML oculto (para generar PDF) */
-.certificate-preview-hidden {
-  display: none;
-}
-
-.certificate-border {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  border: 2px dashed #8B7500;
-  border-radius: 5px;
-  pointer-events: none;
-  opacity: 0.3;
-}
-
-/* Certificate Header */
-.certificate-header {
-  text-align: center;
-  margin-bottom: 30px;
-  border-bottom: 2px solid #8B7500;
-  padding-bottom: 15px;
-}
-
-.certificate-title {
-  font-size: 28px;
-  color: #FF0000;
-  margin: 0 0 5px;
-  letter-spacing: 2px;
-  text-shadow: 1px 1px 2px rgba(255, 0, 0, 0.2);
-}
-
-.certificate-subtitle {
-  font-size: 12px;
-  color: #0051BA;
-  margin: 0 0 8px;
-  letter-spacing: 1px;
-}
-
-.certificate-tagline {
-  font-size: 10px;
-  color: #666;
-  margin: 0;
-  letter-spacing: 1px;
-}
-
-/* Certificate Body */
-.certificate-body {
-  text-align: center;
-}
-
-.certificate-intro {
-  margin: 20px 0 15px;
-  font-size: 9px;
-  color: #333;
-}
-
-.certificate-recipient {
-  margin: 20px 0;
-  padding: 15px;
-  background: rgba(0, 81, 186, 0.05);
-  border-radius: 5px;
-}
-
-.recipient-name {
-  font-size: 14px;
-  color: #FF0000;
-  font-weight: bold;
-  margin: 0 0 8px;
-  text-transform: uppercase;
-}
-
-.recipient-dni {
-  font-size: 9px;
-  color: #666;
-  margin: 0;
-}
-
-.recipient-dni span {
-  font-weight: bold;
-  color: #333;
-}
-
-.certificate-achievement {
-  margin: 15px 0;
-  font-size: 9px;
-  color: #333;
-  font-style: italic;
-}
-
-/* Certificate Mission Box */
-.certificate-mission-box {
-  background: linear-gradient(135deg, rgba(0, 81, 186, 0.1), rgba(255, 0, 0, 0.1));
-  border: 2px solid #0051BA;
-  border-radius: 8px;
-  padding: 15px;
-  margin: 15px 0;
-}
-
-.mission-label {
-  font-size: 12px;
-  color: #FF0000;
-  font-weight: bold;
-  margin: 0 0 8px;
-  letter-spacing: 1px;
-}
-
-.mission-score {
-  font-size: 10px;
-  color: #0051BA;
-  margin: 0;
-  font-weight: bold;
-}
-
-.certificate-content {
-  margin: 15px 0;
-  font-size: 8px;
-  color: #555;
-  line-height: 1.5;
-}
-
-.certificate-date {
-  margin: 20px 0 15px;
-  font-size: 9px;
-  color: #666;
-  font-weight: bold;
-}
-
-/* Certificate Footer */
-.certificate-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 15px;
-  margin-top: 30px;
-  padding-top: 15px;
-  border-top: 2px solid #8B7500;
-  align-items: start;
-}
-
-.footer-seal {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.seal-text {
-  font-size: 16px;
-  color: #FF0000;
-  border: 2px solid #FF0000;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  font-weight: bold;
-  font-size: 10px;
-  text-align: center;
-}
-
-.footer-signature {
-  text-align: center;
-}
-
-.signature-line {
-  border-top: 1px solid #333;
-  margin: 0 0 5px;
-  padding-top: 5px;
-  font-size: 9px;
-  color: #333;
-  height: 20px;
-}
-
-.signature-name {
-  font-size: 8px;
-  color: #666;
-  margin: 0;
-}
-
-.footer-code {
-  text-align: center;
-  font-size: 7px;
-}
-
-.code-label {
-  margin: 0 0 5px;
-  color: #666;
-}
-
-.code-value {
-  margin: 0;
-  color: #333;
-  font-weight: bold;
-}
-
-/* No Approval Message */
-.no-approval-message {
-  background: white;
-  border-radius: 20px;
-  padding: 50px 40px;
-  text-align: center;
-  max-width: 500px;
-  width: 100%;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-}
-
-.no-approval-message h3 {
-  font-size: 24px;
-  color: #FF4444;
-  margin: 0 0 20px;
-}
-
-.no-approval-message p {
-  font-size: 12px;
-  color: #666;
-  margin: 0 0 15px;
-  line-height: 1.6;
-}
-
-.no-approval-message strong {
-  color: #FF0000;
-  font-size: 14px;
-}
-
-.retry-message {
-  background: #FFF3CD;
-  border-left: 4px solid #FF8C00;
-  padding: 15px;
-  margin: 20px 0 25px !important;
-  border-radius: 5px;
-}
-
-.btn-retry {
-  background: #0051BA;
-  color: white;
   border: none;
-  padding: 15px 30px;
-  font-size: 12px;
-  font-family: 'Press Start 2P', cursive;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  margin-top: 20px;
+
+  border-radius: 16px;
+
+  background: #1f1f1f;
+
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.35);
 }
 
-.btn-retry:hover {
-  background: #003d8b;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 81, 186, 0.4);
-}
+/* =========================================
+   FOOTER
+========================================= */
 
-/* Footer */
-.footer-section-results {
+.footer-section {
+  position: fixed;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+
+  background:
+    rgba(0,0,0,0.45);
+
+  backdrop-filter: blur(10px);
+
+  padding: 10px;
+
   text-align: center;
-  padding: 20px;
-  color: white;
-  font-size: 10px;
+
+  z-index: 50;
 }
 
 .footer-text {
-  margin: 0;
+  color: white;
+
+  font-size: 14px;
 }
 
-.footer-brand {
-  color: #00C851;
-  font-weight: bold;
-}
-
-/* ========================================
-   RESPONSIVE DESIGN
-   ======================================== */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 1200px) {
-  .results-wrapper {
-    gap: 16px;
-    padding: 32px 20px 20px;
+
+  body {
+    overflow: auto;
   }
 
-  .felicitaciones-section {
-    max-width: 100%;
-  }
-
-  .pdf-preview-container {
-    max-width: 100%;
-    height: 380px;
-  }
-}
-
-@media (max-width: 768px) {
   .mission-results-container {
-    padding: 10px;
+    height: auto;
+    overflow-y: auto;
   }
 
   .results-wrapper {
-    padding: 50px 10px 20px;
-    gap: 15px;
+    grid-template-columns: 1fr;
+
+    height: auto;
   }
 
-  .felicitaciones-section {
-    padding: 25px;
+  .pokemon-result-card {
+    max-width: 520px;
+    margin: auto;
   }
 
-  .felicitaciones-title {
-    font-size: 20px;
-  }
-
-  .certificate-preview {
-    padding: 20px 15px;
-    font-size: 9px;
-  }
-
-  .certificate-title {
-    font-size: 20px;
-  }
-
-  .score-box {
-    gap: 10px;
-    padding: 15px;
-  }
-
-  .pikachu-celebration {
-    max-width: 100px;
-  }
-
-  .certificate-header {
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-  }
-
-  .certificate-footer {
-    gap: 10px;
-  }
-
-  .seal-text {
-    width: 50px;
-    height: 50px;
-    font-size: 8px;
+  .results-right-section {
+    min-height: 700px;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+
   .results-wrapper {
-    padding: 40px 5px 15px;
+    margin-top: 80px;
   }
 
-  .felicitaciones-section {
-    padding: 15px;
-    border-radius: 10px;
+  .pokemon-character {
+    max-width: 250px;
   }
 
-  .felicitaciones-title {
-    font-size: 16px;
-    margin-bottom: 8px;
+  .top-message h2 {
+    font-size: 18px;
   }
 
-  .felicitaciones-subtitle {
+  .badge-level {
     font-size: 11px;
+    padding: 6px 10px;
   }
 
-  .score-box {
-    padding: 10px;
-    margin: 15px 0;
+  .score-card {
+    width: 90%;
   }
 
-  .score-item {
-    padding: 10px;
+  .pokemon-buttons {
+    flex-direction: column;
   }
 
-  .score-value,
-  .score-percentage {
-    font-size: 20px;
-  }
-
-  .score-label {
-    font-size: 10px;
-  }
-
-  .status-badge {
-    padding: 15px;
-    margin: 15px 0;
-  }
-
-  .status-text {
-    font-size: 14px;
-  }
-
-  .status-icon {
-    font-size: 28px;
-  }
-
-  .certificate-preview {
-    padding: 15px 10px;
-    border: 2px solid #8B7500;
-    font-size: 8px;
-  }
-
-  .certificate-title {
-    font-size: 16px;
-    margin: 0 0 3px;
-  }
-
-  .certificate-subtitle {
-    font-size: 10px;
-  }
-
-  .certificate-tagline {
-    font-size: 8px;
-  }
-
-  .recipient-name {
-    font-size: 11px;
-  }
-
-  .results-buttons {
-    gap: 8px;
-  }
-
-  .btn-summary,
-  .btn-download,
-  .btn-back-home {
-    padding: 10px 12px;
-    font-size: 9px;
-  }
-
-  .mission-completed {
-    padding: 10px;
-    margin: 15px 0;
-  }
-
-  .certificate-footer {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 15px;
-  }
-
-  .seal-text {
-    width: 45px;
-    height: 45px;
-    font-size: 7px;
-  }
-
-  .no-approval-message {
-    padding: 25px 15px;
-  }
-
-  .no-approval-message h3 {
-    font-size: 16px;
-  }
-
-  .no-approval-message p {
-    font-size: 10px;
+  .pdf-iframe {
+    height: 600px;
   }
 }

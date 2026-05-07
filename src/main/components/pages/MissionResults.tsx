@@ -133,7 +133,7 @@ export function MissionResults() {
       const contentWidth = pageWidth - 2 * margin;
 
       // Color dorado
-      pdf.setFillColor(255, 248, 220);
+      pdf.setFillColor(255, 255, 255);
       pdf.rect(0, 0, pageWidth, pageHeight, 'F');
 
       // Borde
@@ -267,7 +267,7 @@ export function MissionResults() {
       const contentWidth = pageWidth - 2 * margin;
 
       // Color dorado
-      pdf.setFillColor(255, 248, 220);
+      pdf.setFillColor(255, 255, 255);
       pdf.rect(0, 0, pageWidth, pageHeight, 'F');
 
       // Borde
@@ -406,97 +406,105 @@ export function MissionResults() {
         {/* Sección Izquierda - Resultado */}
         <div className="results-left-section">
           {/* Felicitaciones */}
-          <div className="felicitaciones-section">
-            <h2 className="felicitaciones-title">¡FELICITACIONES!</h2>
-            <p className="felicitaciones-subtitle">
-              {isApproved ? 'Has completado la misión' : 'Intenta de nuevo'}
-            </p>
+         <div className="pokemon-result-card">
 
-            {/* Pikachu con sombrerito */}
-            <div className="character-celebration">
-              <img
-                src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777963344/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_4_s9pcoa.png"
-                alt="PIKASST Celebration"
-                className="pikachu-celebration"
-              />
+{/* PERSONAJE */}
+<div className="pokemon-character-container">
+
+  {/* TEXTO SUPERIOR */}
+  <div className="pokemon-overlay top-message">
+    <h2>¡FELICITACIONES!</h2>
+    <p>Has completado la misión</p>
+  </div>
+
+  {/* BADGE */}
+  <div className="pokemon-overlay badge-level">
+    ⭐ Guardián SSTMON
+  </div>
+
+  {/* IMAGEN */}
+  <img
+    src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778170934/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_11_onjexg.png"
+    alt="Pikachu SST"
+    className="pokemon-character"
+  />
+
+  {/* CAJA INFERIOR */}
+  <div className="pokemon-overlay score-card">
+    <div>
+      <span>Tu puntaje</span>
+      <strong>{scoreNum}/{totalNum}</strong>
+    </div>
+
+    <div>
+      <span>Porcentaje</span>
+      <strong>{percentage}%</strong>
+    </div>
+  </div>
+
+</div>
+
+         
+
+          {/* ESTADO */}
+          <div
+            className={`pokemon-status ${
+              isApproved ? 'approved' : 'failed'
+            }`}
+          >
+            <div className="pokemon-status-icon">
+              {isApproved ? '🛡️' : '❌'}
             </div>
 
-            {/* Score Display */}
-            <div className="score-box">
-              <div className="score-item">
-                <span className="score-label">Tu puntaje</span>
-                <span className="score-value">
-                  {scoreNum} / {totalNum}
-                </span>
-              </div>
-              <div className="score-item">
-                <span className="score-label">Porcentaje</span>
-                <span className="score-percentage">{percentage}%</span>
-              </div>
-            </div>
+            <div>
+              <h3>
+                {isApproved
+                  ? '¡APROBADO!'
+                  : 'NO APROBADO'}
+              </h3>
 
-            {/* Status Badge */}
-            <div
-              className={`status-badge ${
-                isApproved ? 'approved' : 'not-approved'
-              }`}
+              <p>
+                {isApproved
+                  ? 'Eres un Guardián SSTMON'
+                  : 'Intenta nuevamente'}
+              </p>
+            </div>
+          </div>
+
+          {/* MISION */}
+          <div className="mission-box-pokemon">
+            <span>MISIÓN:</span>
+            <h2>{missionName}</h2>
+          </div>
+
+          {/* BOTONES */}
+          <div className="pokemon-buttons">
+            <button
+              className="pokemon-btn summary"
+              onClick={handleViewSummary}
             >
-              <span className={`status-icon ${isApproved ? '✓' : '✗'}`}>
-                {isApproved ? '✓' : '✗'}
-              </span>
-              <span className="status-text">
-                {isApproved ? '¡APROBADO!' : 'NO APROBADO'}
-              </span>
-              {isApproved && (
-                <span className="status-subtitle">
-                  Eres un Guardián SSTMON
-                </span>
-              )}
-            </div>
+              VER RESUMEN
+            </button>
 
-            {/* Indicador de registro */}
-            <div className="registration-status" style={{ marginTop: '15px', textAlign: 'center', fontSize: '12px' }}>
-              {isRegistering && (
-                <p style={{ color: '#0052BA' }}>📝 Registrando tu misión...</p>
-              )}
-              {isRegistered && (
-                <p style={{ color: '#28a745' }}>✓ Misión registrada exitosamente</p>
-              )}
-              {registrationError && (
-                <p style={{ color: '#dc3545' }}>⚠ Error: {registrationError}</p>
-              )}
-            </div>
-
-            {/* Mission Name */}
-            <div className="mission-completed">
-              <p className="mission-completed-text">Misión completada:</p>
-              <p className="mission-completed-name">{missionName}</p>
-            </div>
-
-            {/* Buttons */}
-            <div className="results-buttons">
-              <button
-                className="btn-summary"
-                onClick={handleViewSummary}
-              >
-                VER RESUMEN
-              </button>
-              <button
-                className={`btn-download ${
-                  isApproved ? 'active' : 'disabled'
-                }`}
-                onClick={handleDownloadCertificate}
-                disabled={!isApproved}
-              >
-                ⬇ DESCARGAR CERTIFICADO
-              </button>
-            </div>
-
-            {/* Back Button */}
-            <button className="btn-back-home" onClick={handleBackHome}>
-              VOLVER A INICIO
+            <button
+              className={`pokemon-btn certificate ${
+                !isApproved ? 'disabled' : ''
+              }`}
+              onClick={handleDownloadCertificate}
+              disabled={!isApproved}
+            >
+              ⬇ CERTIFICADO
             </button>
           </div>
+
+          <button
+            className="pokemon-home-btn"
+            onClick={handleBackHome}
+          >
+            VOLVER A INICIO
+          </button>
+
+    </div>
         </div>
 
         {/* Sección Derecha - Certificado Preview */}
@@ -541,11 +549,11 @@ export function MissionResults() {
       </div>
 
       {/* Footer */}
-      <div className="footer-section-results">
-        <p className="footer-text">
-          Desarrollado por <span className="footer-brand">DEVQORA</span> © 2026
-        </p>
-      </div>
+        <div className="footer-section">
+          <p className="footer-text">Desarrollado por <span style={ { color: 'yellow', fontWeight: 'bold' } }>DEVQORA</span> © 2026</p>
+        </div>
+
+      
     </div>
   );
 }
