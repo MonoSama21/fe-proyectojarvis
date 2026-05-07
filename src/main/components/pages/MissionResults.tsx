@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import jsPDF from 'jspdf';
 import '../../styles/MissionResults.css';
 import apiClient from '../../services/apiClient';
+import { CertificatePreview, CertificateData, getCertificateDataUrl } from '../utils/certificate';
 
 interface UserData {
   nombreCompleto: string;
@@ -110,144 +110,36 @@ export function MissionResults() {
     }
   }, [userData]);
 
-  // Generar PDF automáticamente cuando se aprueba
+  // Generar certificado automáticamente cuando se aprueba
   useEffect(() => {
     if (isApproved && userData && !pdfDataUrl) {
-      generatePDF();
+      generateCertificatePreview();
     }
   }, [isApproved, userData, pdfDataUrl]);
 
-  const generatePDF = async () => {
+  const generateCertificatePreview = async () => {
     if (!userData) return;
 
     try {
-      const pdf = new jsPDF({
-        orientation: 'landscape',
-        unit: 'mm',
-        format: 'a4'
-      });
+      const certificateData: CertificateData = {
+        nombreCompleto: userData.nombreCompleto,
+        dni: userData.dni,
+        cargo: userData.cargo,
+        missionId: missionNum,
+        missionName: missionName,
+        score: scoreNum,
+        total: totalNum,
+        percentage: percentage,
+        approved: isApproved,
+        pokeball: MISSION_POKEBALLES[missionNum],
+        date: today
+      };
 
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 15;
-      const contentWidth = pageWidth - 2 * margin;
-
-      // Color dorado
-      pdf.setFillColor(255, 255, 255);
-      pdf.rect(0, 0, pageWidth, pageHeight, 'F');
-
-      // Borde
-      pdf.setDrawColor(139, 117, 0);
-      pdf.setLineWidth(0.8);
-      pdf.rect(margin - 5, margin - 5, contentWidth + 10, pageHeight - 2 * margin + 10);
-
-      let yPos = margin + 5;
-
-      // Header
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(24);
-      pdf.setTextColor(255, 0, 0);
-      pdf.text('SSTMON', pageWidth / 2, yPos, { align: 'center' });
-
-      yPos += 8;
-      pdf.setFontSize(10);
-      pdf.setTextColor(0, 81, 186);
-      pdf.text('¡ATRAPA EL RIESGO!', pageWidth / 2, yPos, { align: 'center' });
-
-      yPos += 6;
-      pdf.setFontSize(8);
-      pdf.setTextColor(100, 100, 100);
-      pdf.text('CERTIFICADO DE CAPACITACIÓN', pageWidth / 2, yPos, { align: 'center' });
-
-      // Línea decorativa
-      yPos += 8;
-      pdf.setDrawColor(139, 117, 0);
-      pdf.line(margin, yPos, pageWidth - margin, yPos);
-
-      // Contenido
-      yPos += 10;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(9);
-      pdf.setTextColor(51, 51, 51);
-      pdf.text('Se otorga el presente certificado a:', margin, yPos);
-
-      // Nombre
-      yPos += 10;
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(14);
-      pdf.setTextColor(255, 0, 0);
-      pdf.text(userData.nombreCompleto.toUpperCase(), pageWidth / 2, yPos, { align: 'center' });
-
-      // DNI
-      yPos += 8;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(8);
-      pdf.setTextColor(102, 102, 102);
-      pdf.text(`DNI: ${userData.dni}`, pageWidth / 2, yPos, { align: 'center' });
-
-      // Logro
-      yPos += 12;
-      pdf.setFontSize(9);
-      pdf.setTextColor(51, 51, 51);
-      pdf.text('Por haber aprobado la capacitación virtual', pageWidth / 2, yPos, { align: 'center' });
-
-      // Caja de Misión
-      yPos += 12;
-      pdf.setFillColor(0, 81, 186);
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(10);
-      const missionBoxHeight = 20;
-      pdf.rect(margin + 10, yPos, contentWidth - 20, missionBoxHeight, 'F');
-      pdf.text(missionName, pageWidth / 2, yPos + 6, { align: 'center' });
-      pdf.setFontSize(8);
-      pdf.text(`Puntaje: ${scoreNum}/${totalNum} (${percentage}%)`, pageWidth / 2, yPos + 12, { align: 'center' });
-
-      // Descripción
-      yPos += missionBoxHeight + 10;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(8);
-      pdf.setTextColor(51, 51, 51);
-      const description = 'En reconocimiento a demostrar conocimientos sobre identificación de peligros y evaluación de riesgos (IPERC) en seguridad industrial.';
-      const descriptionLines = pdf.splitTextToSize(description, contentWidth - 20);
-      pdf.text(descriptionLines, margin + 10, yPos);
-
-      // Fecha
-      yPos = pageHeight - 60;
-      pdf.setFontSize(8);
-      pdf.text(`Fecha: ${today}`, margin, yPos);
-
-      // Footer - Línea
-      yPos += 15;
-      pdf.setDrawColor(51, 51, 51);
-      pdf.line(margin + 10, yPos, margin + 40, yPos);
-
-      // Firma
-      yPos += 3;
-      pdf.setFontSize(7);
-      pdf.text('Área de SST', margin + 10, yPos);
-
-      // Sello
-      pdf.setDrawColor(255, 0, 0);
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(8);
-      pdf.circle(pageWidth - margin - 20, yPos - 5, 8, 'S');
-      pdf.text('SSTMON', pageWidth - margin - 20, yPos + 2, { align: 'center' });
-
-      // Código
-      yPos += 15;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(7);
-      pdf.setTextColor(102, 102, 102);
-      pdf.text(`Código: IPERC-${today.replace(/\//g, '')}-${userData.dni}`, margin, yPos);
-
-      // Obtener PDF como data URL
-      const pdfDataUri = pdf.output('datauristring');
-      setPdfDataUrl(pdfDataUri);
-
-      console.log('PDF generado correctamente');
+      const dataUrl = await getCertificateDataUrl(certificateData);
+      setPdfDataUrl(dataUrl);
+      console.log('Certificado generado correctamente');
     } catch (error) {
-      console.error('Error generando PDF:', error);
+      console.error('Error generando certificado:', error);
     }
   };
 
@@ -255,130 +147,27 @@ export function MissionResults() {
     if (!userData) return;
 
     try {
-      const pdf = new jsPDF({
-        orientation: 'landscape',
-        unit: 'mm',
-        format: 'a4'
-      });
+      const certificateData: CertificateData = {
+        nombreCompleto: userData.nombreCompleto,
+        dni: userData.dni,
+        cargo: userData.cargo,
+        missionId: missionNum,
+        missionName: missionName,
+        score: scoreNum,
+        total: totalNum,
+        percentage: percentage,
+        approved: isApproved,
+        pokeball: MISSION_POKEBALLES[missionNum],
+        date: today
+      };
 
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 15;
-      const contentWidth = pageWidth - 2 * margin;
-
-      // Color dorado
-      pdf.setFillColor(255, 255, 255);
-      pdf.rect(0, 0, pageWidth, pageHeight, 'F');
-
-      // Borde
-      pdf.setDrawColor(139, 117, 0);
-      pdf.setLineWidth(0.8);
-      pdf.rect(margin - 5, margin - 5, contentWidth + 10, pageHeight - 2 * margin + 10);
-
-      let yPos = margin + 5;
-
-      // Header
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(24);
-      pdf.setTextColor(255, 0, 0);
-      pdf.text('SSTMON', pageWidth / 2, yPos, { align: 'center' });
-
-      yPos += 8;
-      pdf.setFontSize(10);
-      pdf.setTextColor(0, 81, 186);
-      pdf.text('¡ATRAPA EL RIESGO!', pageWidth / 2, yPos, { align: 'center' });
-
-      yPos += 6;
-      pdf.setFontSize(8);
-      pdf.setTextColor(100, 100, 100);
-      pdf.text('CERTIFICADO DE CAPACITACIÓN', pageWidth / 2, yPos, { align: 'center' });
-
-      // Línea decorativa
-      yPos += 8;
-      pdf.setDrawColor(139, 117, 0);
-      pdf.line(margin, yPos, pageWidth - margin, yPos);
-
-      // Contenido
-      yPos += 10;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(9);
-      pdf.setTextColor(51, 51, 51);
-      pdf.text('Se otorga el presente certificado a:', margin, yPos);
-
-      // Nombre
-      yPos += 10;
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(14);
-      pdf.setTextColor(255, 0, 0);
-      pdf.text(userData.nombreCompleto.toUpperCase(), pageWidth / 2, yPos, { align: 'center' });
-
-      // DNI
-      yPos += 8;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(8);
-      pdf.setTextColor(102, 102, 102);
-      pdf.text(`DNI: ${userData.dni}`, pageWidth / 2, yPos, { align: 'center' });
-
-      // Logro
-      yPos += 12;
-      pdf.setFontSize(9);
-      pdf.setTextColor(51, 51, 51);
-      pdf.text('Por haber aprobado la capacitación virtual', pageWidth / 2, yPos, { align: 'center' });
-
-      // Caja de Misión
-      yPos += 12;
-      pdf.setFillColor(0, 81, 186);
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(10);
-      const missionBoxHeight = 20;
-      pdf.rect(margin + 10, yPos, contentWidth - 20, missionBoxHeight, 'F');
-      pdf.text(missionName, pageWidth / 2, yPos + 6, { align: 'center' });
-      pdf.setFontSize(8);
-      pdf.text(`Puntaje: ${scoreNum}/${totalNum} (${percentage}%)`, pageWidth / 2, yPos + 12, { align: 'center' });
-
-      // Descripción
-      yPos += missionBoxHeight + 10;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(8);
-      pdf.setTextColor(51, 51, 51);
-      const description = 'En reconocimiento a demostrar conocimientos sobre identificación de peligros y evaluación de riesgos (IPERC) en seguridad industrial.';
-      const descriptionLines = pdf.splitTextToSize(description, contentWidth - 20);
-      pdf.text(descriptionLines, margin + 10, yPos);
-
-      // Fecha
-      yPos = pageHeight - 60;
-      pdf.setFontSize(8);
-      pdf.text(`Fecha: ${today}`, margin, yPos);
-
-      // Footer - Línea
-      yPos += 15;
-      pdf.setDrawColor(51, 51, 51);
-      pdf.line(margin + 10, yPos, margin + 40, yPos);
-
-      // Firma
-      yPos += 3;
-      pdf.setFontSize(7);
-      pdf.text('Área de SST', margin + 10, yPos);
-
-      // Sello
-      pdf.setDrawColor(255, 0, 0);
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(8);
-      pdf.circle(pageWidth - margin - 20, yPos - 5, 8, 'S');
-      pdf.text('SSTMON', pageWidth - margin - 20, yPos + 2, { align: 'center' });
-
-      // Código
-      yPos += 15;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(7);
-      pdf.setTextColor(102, 102, 102);
-      pdf.text(`Código: IPERC-${today.replace(/\//g, '')}-${userData.dni}`, margin, yPos);
-
-      // Descargar
-      pdf.save(`SSTMON_Certificado_${userData.dni}.pdf`);
+      // Descargar directamente
+      const link = document.createElement('a');
+      link.href = pdfDataUrl || '';
+      link.download = `SSTMON_Certificado_${userData.dni}.pdf`;
+      link.click();
     } catch (error) {
-      console.error('Error descargando PDF:', error);
+      console.error('Error descargando certificado:', error);
       alert('Error al descargar el certificado');
     }
   };
@@ -453,7 +242,15 @@ export function MissionResults() {
             }`}
           >
             <div className="pokemon-status-icon">
-              {isApproved ? '🛡️' : '❌'}
+              <img
+                src={
+                  isApproved
+                    ? 'https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778174440/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_12_ulm0m4.png'
+                    : 'https://cdn-icons-png.flaticon.com/512/1828/1828843.png'
+                }
+                alt={isApproved ? 'Aprobado' : 'Desaprobado'}
+                className="status-shield-image"
+              />
             </div>
 
             <div>
