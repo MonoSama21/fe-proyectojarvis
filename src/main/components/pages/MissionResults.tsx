@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../../styles/MissionResults.css';
 import apiClient from '../../services/apiClient';
-import { CertificatePreview, CertificateData, getCertificateDataUrl } from '../utils/certificate';
+import { CertificateData, getCertificateDataUrl } from '../utils/certificate';
 
 interface UserData {
   nombreCompleto: string;
@@ -47,8 +47,9 @@ export function MissionResults() {
   const totalNum = parseInt(total || '10');
 
   // Variables calculadas (ANTES de los useEffect)
-  const isApproved = scoreNum >= 8;
-  const percentage = Math.round((scoreNum / totalNum) * 100);
+  const percentage = totalNum > 0 ? Math.round((scoreNum / totalNum) * 100) : 0;
+  const minimumScore = Math.ceil(totalNum * 0.8);
+  const isApproved = percentage >= 80;
   const missionName = MISSION_NAMES[missionNum];
   const today = new Date().toLocaleDateString('es-ES', {
     day: '2-digit',
@@ -172,10 +173,6 @@ export function MissionResults() {
     }
   };
 
-  const handleViewSummary = () => {
-    alert('Resumen de desempeño en construcción');
-  };
-
   const handleBackHome = () => {
     navigate('/');
   };
@@ -191,125 +188,71 @@ export function MissionResults() {
         />
       </div>
 
-      <div className="results-wrapper">
-        {/* Sección Izquierda - Resultado */}
-        <div className="results-left-section">
-          {/* Felicitaciones */}
-         <div className="pokemon-result-card">
+      {isApproved ? (
+        <div className="results-wrapper">
+          <div className="results-left-section">
+            <div className="pokemon-result-card">
+              <div className="pokemon-character-container">
+                <div className="pokemon-overlay top-message">
+                  <h2>¡FELICITACIONES!</h2>
+                  <p>Has completado la misión</p>
+                </div>
 
-{/* PERSONAJE */}
-<div className="pokemon-character-container">
+                <div className="pokemon-overlay badge-level">
+                  ⭐ Guardián SSTMON
+                </div>
 
-  {/* TEXTO SUPERIOR */}
-  <div className="pokemon-overlay top-message">
-    <h2>¡FELICITACIONES!</h2>
-    <p>Has completado la misión</p>
-  </div>
+                <img
+                  src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778170934/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_11_onjexg.png"
+                  alt="Pikachu SST"
+                  className="pokemon-character"
+                />
 
-  {/* BADGE */}
-  <div className="pokemon-overlay badge-level">
-    ⭐ Guardián SSTMON
-  </div>
+                <div className="pokemon-overlay score-card">
+                  <div>
+                    <span>Tu puntaje</span>
+                    <strong>{scoreNum}/{totalNum}</strong>
+                  </div>
 
-  {/* IMAGEN */}
-  <img
-    src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778170934/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_11_onjexg.png"
-    alt="Pikachu SST"
-    className="pokemon-character"
-  />
+                  <div>
+                    <span>Porcentaje</span>
+                    <strong>{percentage}%</strong>
+                  </div>
+                </div>
+              </div>
 
-  {/* CAJA INFERIOR */}
-  <div className="pokemon-overlay score-card">
-    <div>
-      <span>Tu puntaje</span>
-      <strong>{scoreNum}/{totalNum}</strong>
-    </div>
+              <div className="pokemon-status approved">
+                <div className="pokemon-status-icon">
+                  <img
+                    src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778174440/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_12_ulm0m4.png"
+                    alt="Aprobado"
+                    className="status-shield-image"
+                  />
+                </div>
 
-    <div>
-      <span>Porcentaje</span>
-      <strong>{percentage}%</strong>
-    </div>
-  </div>
+                <div>
+                  <h3>¡APROBADO!</h3>
+                  <p>Eres un Guardián SSTMON</p>
+                </div>
+              </div>
 
-</div>
+              <div className="mission-box-pokemon">
+                <span>MISIÓN:</span>
+                <h2>{missionName}</h2>
+              </div>
 
-         
-
-          {/* ESTADO */}
-          <div
-            className={`pokemon-status ${
-              isApproved ? 'approved' : 'failed'
-            }`}
-          >
-            <div className="pokemon-status-icon">
-              <img
-                src={
-                  isApproved
-                    ? 'https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778174440/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_12_ulm0m4.png'
-                    : 'https://cdn-icons-png.flaticon.com/512/1828/1828843.png'
-                }
-                alt={isApproved ? 'Aprobado' : 'Desaprobado'}
-                className="status-shield-image"
-              />
-            </div>
-
-            <div>
-              <h3>
-                {isApproved
-                  ? '¡APROBADO!'
-                  : 'NO APROBADO'}
-              </h3>
-
-              <p>
-                {isApproved
-                  ? 'Eres un Guardián SSTMON'
-                  : 'Intenta nuevamente'}
-              </p>
+              <div className="pokemon-buttons">
+                <button className="pokemon-btn certificate" onClick={handleDownloadCertificate}>
+                  CERTIFICADO
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* MISION */}
-          <div className="mission-box-pokemon">
-            <span>MISIÓN:</span>
-            <h2>{missionName}</h2>
-          </div>
-
-          {/* BOTONES */}
-          <div className="pokemon-buttons">
-            <button
-              className="pokemon-btn summary"
-              onClick={handleViewSummary}
-            >
-              VER RESUMEN
-            </button>
-
-            <button
-              className={`pokemon-btn certificate ${
-                !isApproved ? 'disabled' : ''
-              }`}
-              onClick={handleDownloadCertificate}
-              disabled={!isApproved}
-            >
-              ⬇ CERTIFICADO
-            </button>
-          </div>
-
-          <button
-            className="pokemon-home-btn"
-            onClick={handleBackHome}
-          >
-            VOLVER A INICIO
-          </button>
-
-    </div>
-        </div>
-
-        {/* Sección Derecha - Certificado Preview */}
-        {isApproved && (
           <div className="results-right-section">
             {pdfDataUrl ? (
               <div className="pdf-preview-container">
-                <h3 className="pdf-preview-title">CERTIFICADO DE CULIMNACIÓN</h3>
+                <h3 className="pdf-preview-title">CERTIFICADO DE CULIMNACION</h3>
                 <iframe
                   src={pdfDataUrl}
                   className="pdf-iframe"
@@ -329,31 +272,43 @@ export function MissionResults() {
                 </div>
               </div>
             )}
-
-            {/* Certificado HTML oculto para generar PDF */}
           </div>
-        )}
+        </div>
+      ) : (
+        <div className="results-wrapper-failed">
+          <article className="failed-result-card" role="status" aria-live="polite">
+            <img
+              src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778193502/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_13_nlfdae.png"
+              alt="Pikachu triste"
+              className="failed-pokemon-image"
+            />
 
-        {/* Si NO aprobó */}
-        {!isApproved && (
-          <div className="results-right-section">
-            <div className="no-approval-message">
-              <h3>¡Casi lo logras!</h3>
-              <p>
-                Necesitas un mínimo de <strong>8 de 10 respuestas correctas</strong> para
-                aprobar.
+            <div className="failed-content">
+              <h2>¡SIGUE INTENTANDOLO!</h2>
+              <p>No has alcanzado el puntaje minimo para aprobar la mision.</p>
+
+              <div className="failed-score-row">
+                <div className="failed-score-box">
+                  <span>Tu puntaje</span>
+                  <strong>{scoreNum} / {totalNum}</strong>
+                </div>
+                <div className="failed-score-box">
+                  <span>Porcentaje</span>
+                  <strong>{percentage}%</strong>
+                </div>
+              </div>
+
+              <p className="failed-minimum">
+                Puntaje minimo para aprobar: {minimumScore} / {totalNum} (80%)
               </p>
-              <p>Obtuviste: <strong>{scoreNum} de {totalNum}</strong></p>
-              <p className="retry-message">
-                Intenta nuevamente y recuerda revisar bien cada pregunta.
-              </p>
-              <button className="btn-retry" onClick={handleBackHome}>
-                INTENTAR NUEVAMENTE
+
+              <button className="failed-retry-btn" onClick={handleBackHome}>
+                INTENTAR DE NUEVO
               </button>
             </div>
-          </div>
-        )}
-      </div>
+          </article>
+        </div>
+      )}
 
       {/* Footer */}
         <div className="footer-section">

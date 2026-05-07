@@ -101,6 +101,7 @@ export const generateCertificatePDF = async (
   // CARGA DE LOGOS Y CUSTOM LOGO
   // ===============================
   let customBase64: string | null = null;
+  let personaSstBase64: string | null = null;
   let yPos = margin;
   const logoSize = 40;
 
@@ -127,6 +128,14 @@ export const generateCertificatePDF = async (
       } catch (err) {
         console.warn('No se pudo cargar customLogo, se usará fallback en footer:', err);
       }
+    }
+
+    // Personaje SST (lado inferior izquierdo)
+    try {
+      const personaSstImg = await loadImage('/assets/personasst.png');
+      personaSstBase64 = imageToBase64(personaSstImg);
+    } catch (err) {
+      console.warn('No se pudo cargar personasst.png:', err);
     }
 
     console.log('Logos cargados exitosamente');
@@ -302,6 +311,19 @@ export const generateCertificatePDF = async (
   const description = 'En reconocimiento a demostrar conocimientos sobre identificación de peligros y evaluación de riesgos (IPERC) en seguridad y salud en el trabajo.';
   const descriptionLines = pdf.splitTextToSize(description, contentWidth - 40);
   pdf.text(descriptionLines, margin + 20, yPos);
+
+  // Personaje decorativo en la parte inferior izquierda
+  if (personaSstBase64) {
+    try {
+      const personaHeight = 72;
+      const personaWidth = 36;
+      const personaX = margin + 232 ;
+      const personaY = pageHeight - personaHeight - 8;
+      pdf.addImage(personaSstBase64, 'PNG', personaX, personaY, personaWidth, personaHeight);
+    } catch (err) {
+      console.warn('No se pudo añadir personasst.png al PDF:', err);
+    }
+  }
 
   // ===============================
   // FOOTER - Información de firma y sello

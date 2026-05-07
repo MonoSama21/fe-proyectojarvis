@@ -20,6 +20,7 @@
 /* Contenedor principal */
 .mission-quiz-container {
   min-height: 100vh;
+  height: 100vh;
   background: url('https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778136420/FGDFGFDGFDG_alncnb.png') center/cover no-repeat fixed;
   background-attachment: fixed;
   display: flex;
@@ -29,6 +30,26 @@
   position: relative;
   padding-bottom: 100px;
   width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.mission-quiz-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.mission-quiz-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.mission-quiz-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+}
+
+.mission-quiz-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .mission-quiz-container::before {
@@ -307,17 +328,17 @@
 }
 
 .result-correct {
-  background: rgba(0, 170, 0, 0.2);
+  background: rgba(0, 170, 0, 0.6);
   border: 2px solid var(--success-green);
-  color: var(--success-green);
+  color: var(--pokemon-white);
   margin: 0;
   padding: 10px;
 }
 
 .result-incorrect {
-  background: rgba(204, 0, 0, 0.2);
+  background: rgba(204, 0, 0, 0.6);
   border: 2px solid var(--error-red);
-  color: var(--error-red);
+  color: var(--pokemon-white);
   margin: 0;
   padding: 10px;
 }
@@ -437,6 +458,8 @@
   .mission-quiz-container {
     max-width: 100%;
     padding-bottom: 90px;
+    min-height: 100dvh;
+    height: 100dvh;
   }
 
   .quiz-header {
@@ -489,6 +512,8 @@
     padding-bottom: 85px;
     max-width: 100%;
     width: 100%;
+    min-height: 100dvh;
+    height: 100dvh;
   }
 
   .quiz-header {

@@ -3,6 +3,8 @@
   display: flex;
   min-height: 100vh;
   background: #f9fbfa;
+    overflow: hidden;
+
 }
 
 /* ====== SIDEBAR ====== */
@@ -11,7 +13,11 @@
 /* ====== CONTENIDO PRINCIPAL ====== */
 .layout-content {
   flex: 1;
-  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+
 }
 
 /* En desktop dejamos espacio para sidebar */
@@ -43,6 +49,8 @@
 .layout-main {
   padding: 1.5rem;
   padding-top: 5rem; /* espacio header */
+    overflow-y: auto;
+
 }
 
 /* ====== CONTENEDOR ====== */
