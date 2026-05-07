@@ -461,13 +461,9 @@ export function MissionQuiz() {
         </div>
 
         {/* Result Message */}
-        {answered && (
+        {answered && !currentQuestion.options.find(opt => opt.letter === selectedAnswer)?.correct && (
           <div className="result-message">
-            {currentQuestion.options.find(opt => opt.letter === selectedAnswer)?.correct ? (
-              <p className="result-correct">¡Correcto!</p>
-            ) : (
-              <p className="result-incorrect">Respuesta incorrecta. La opción correcta es: {currentQuestion.options.find(opt => opt.correct)?.letter}</p>
-            )}
+            <p className="result-incorrect">Respuesta incorrecta. La opción correcta es: {currentQuestion.options.find(opt => opt.correct)?.letter}</p>
           </div>
         )}
       </div>

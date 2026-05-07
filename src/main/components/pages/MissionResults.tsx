@@ -284,8 +284,8 @@ export function MissionResults() {
             />
 
             <div className="failed-content">
-              <h2>¡SIGUE INTENTANDOLO!</h2>
-              <p>No has alcanzado el puntaje minimo para aprobar la mision.</p>
+              <h2>¡SIGUE INTENTÁNDOLO!</h2>
+              <p>No has alcanzado el puntaje minimo para aprobar la misión.</p>
 
               <div className="failed-score-row">
                 <div className="failed-score-box">

@@ -274,9 +274,10 @@
 }
 
 .option-button.correct {
-  background: rgba(0, 170, 0, 0.2);
-  border-color: var(--success-green);
+  background: linear-gradient(135deg, #63c63b 0%, #63c63b 100%);
+  border-color: #4da72c;
   border-width: 3px;
+  color: var(--pokemon-white);
 }
 
 .option-button.incorrect {
@@ -287,6 +288,7 @@
 
 .option-button:disabled {
   cursor: not-allowed;
+  opacity: 1;
 }
 
 .option-letter {
@@ -313,8 +315,17 @@
 
 .option-check {
   font-size: 1.5rem;
-  color: var(--success-green);
+  color: var(--pokemon-white);
   font-weight: bold;
+}
+
+.option-button.correct .option-text {
+  color: var(--pokemon-white);
+}
+
+.option-button.correct .option-letter {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--pokemon-white);
 }
 
 /* Result Message */
@@ -328,7 +339,7 @@
 }
 
 .result-correct {
-  background: rgba(0, 170, 0, 0.6);
+  background: rgba(0, 170, 0);
   border: 2px solid var(--success-green);
   color: var(--pokemon-white);
   margin: 0;
@@ -336,7 +347,7 @@
 }
 
 .result-incorrect {
-  background: rgba(204, 0, 0, 0.6);
+  background: rgba(204, 0, 0, 0.7);
   border: 2px solid var(--error-red);
   color: var(--pokemon-white);
   margin: 0;
@@ -360,7 +371,7 @@
   z-index: 10;
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 70px;
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
