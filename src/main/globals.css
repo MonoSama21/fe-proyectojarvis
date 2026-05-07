@@ -1,0 +1,161 @@
+/* Reset y estilos globales */
+
+@reference "tailwindcss";
+* {
+  @apply box-border;
+}
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply bg-white text-gray-900;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded-full hover:bg-gray-600;
+}
+
+/* Scrollbar custom */
+.custom-scrollbar {
+  scrollbar-color: rgb(107 114 128) rgb(243 244 246);
+  scrollbar-width: thin;
+}
+
+/* Focus styles */
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Transiciones suaves */
+a,
+button {
+  @apply transition-all duration-200;
+}
+
+/* Animación de carga */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Estilos para tablas */
+table {
+  @apply w-full border-collapse;
+}
+
+th {
+  @apply bg-gray-100 px-4 py-2 text-left font-semibold text-gray-700;
+}
+
+td {
+  @apply border-b border-gray-200 px-4 py-3;
+}
+
+tr:hover {
+  @apply bg-gray-50;
+}
+
+/* Estilos para formularios */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+/* Botones */
+button {
+  @apply font-medium cursor-pointer;
+}
+
+button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Links */
+a {
+  @apply text-blue-600 hover:text-blue-800 underline;
+}
+
+a.no-underline {
+  @apply text-blue-600 hover:text-blue-800 no-underline;
+}
+
+/* Badges */
+.badge {
+  @apply inline-block px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* Sombras */
+.shadow-sm {
+  @apply shadow-sm;
+}
+
+.shadow-md {
+  @apply shadow-md;
+}
+
+.shadow-lg {
+  @apply shadow-lg;
+}
+
+/* Gradientes */
+.gradient-primary {
+  @apply bg-gradient-to-r from-blue-600 to-blue-800;
+}
+
+.gradient-secondary {
+  @apply bg-gradient-to-r from-purple-600 to-pink-600;
+}
+
+/* Tarjetas */
+.card {
+  @apply bg-white rounded-lg shadow-md p-6 border border-gray-100;
+}
+
+.card-header {
+  @apply pb-4 border-b border-gray-200 mb-4;
+}
+
+.card-body {
+  @apply flex-1;
+}
+
+.card-footer {
+  @apply pt-4 border-t border-gray-200 mt-4;
+}

@@ -7,24 +7,28 @@ const Home = () => {
     const displayName = userName.charAt(0).toUpperCase() + userName.slice(1);
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="layout">
             <Sidebar />
             <Header />
 
             {/* Contenido principal */}
-            <main className="md:ml-64 pt-16">
-                <div className="p-6 md:p-10">
+            <div className="layout-content">
+                <div className="layout-header">
+                    <Header />
+                </div>
+
+                <div className="layout-main">
 
                     {/* Tarjeta principal */}
                     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
 
                         {/* Encabezado de bienvenida */}
-                        <div className="bg-gradient-to-r from-blue-900 to-blue-700 px-8 py-10 text-white text-center">
+                        <div className="bg-gradient-to-r from-blue-900 to-blue-700 px-16 py-10 text-white text-center">
                             <h1 className="text-2xl md:text-4xl font-extrabold tracking-wide drop-shadow mb-3" id="welcome-title">
-                                BIENVENIDO {displayName.toUpperCase()} — SOBITEC PERÚ
+                                BIENVENIDO {displayName.toUpperCase()} — INDRA GROUP
                             </h1>
                             <p className="text-blue-200 text-base md:text-lg font-medium" id="system-description">
-                                Controle las maquinarias agrícolas
+                                Controle las evaluaciones de seguridad y salud en el trabajo de manera eficiente y sencilla
                             </p>
                         </div>
 
@@ -32,7 +36,7 @@ const Home = () => {
                         <div className="p-6 md:p-8">
                             <div className="relative w-full rounded-xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 object-cover" style={{ height: '550px' }}>
                                 <img
-                                    src="https://sobitecperu.com/wp-content/uploads/2025/06/IMG_9769-scaled-1000x563.jpg"
+                                    src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778124535/WhatsApp_Image_2026-05-06_at_10.27.01_PM_g82fmc.jpg"
                                     alt="Foto de la UGEL Chincha"
                                     className="w-full h-full object-cover object-[center_90%]"
                                     
@@ -50,7 +54,7 @@ const Home = () => {
             
                     </div>
                 </div>
-            </main>
+            </div>
         </div>
     );
 };

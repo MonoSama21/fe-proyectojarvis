@@ -1,0 +1,341 @@
+/* Login.css - Estilos para el componente Login */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: left;
+}
+
+@media (min-width: 768px) {
+  .login-container {
+    flex-direction: row;
+  }
+}
+
+/* Panel izquierdo - Desktop */
+.login-left-panel {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+@media (min-width: 768px) {
+  .login-left-panel {
+    display: flex;
+  }
+}
+
+.login-left-content {
+  text-align: center;
+  padding: 0 48px;
+}
+
+.login-logo {
+  width: 26rem;
+  object-fit: contain;
+  margin: 0 auto 32px;
+  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.3));
+    /* Contorno blanco */
+  filter:
+    drop-shadow(2px 0 white)
+    drop-shadow(-2px 0 white)
+    drop-shadow(0 2px white)
+    drop-shadow(0 -2px white)
+    drop-shadow(2px 2px white)
+    drop-shadow(-2px -2px white)
+    drop-shadow(2px -2px white)
+    drop-shadow(-2px 2px white);
+}
+
+.login-title {
+  color: white;
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+}
+
+.login-subtitle {
+  color: rgb(191, 219, 254);
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+
+.login-security-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 16px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.login-security-icon {
+  width: 24px;
+  height: 24px;
+  color: rgb(147, 197, 253);
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.login-security-text {
+  color: rgb(191, 219, 254);
+  font-size: 0.875rem;
+}
+
+/* Panel derecho - Formulario */
+.login-right-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+}
+
+@media (min-width: 768px) {
+  .login-right-panel {
+    padding: 0;
+    background: white;
+    backdrop-filter: none;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 95vw;
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .login-form-wrapper {
+    max-width: 440px;
+    padding: 48px;
+  }
+}
+
+.login-mobile-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin: 0 auto 24px;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .login-mobile-logo {
+    display: none;
+  }
+}
+
+.login-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .login-header {
+    text-align: left;
+  }
+}
+
+.login-header-brand {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .login-header-brand {
+    display: flex;
+  }
+}
+
+.login-header-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.login-header-text {
+  color: rgb(30, 58, 138);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.login-header-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: rgb(30, 58, 138);
+  margin-bottom: 8px;
+}
+
+.login-header-subtitle {
+  color: rgb(107, 114, 128);
+  font-size: 0.875rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: rgb(30, 58, 138);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.login-input-wrapper {
+  position: relative;
+}
+
+.login-input-icon {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+  color: rgb(96, 165, 250);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.login-input {
+  width: 100%;
+  padding-left: 40px;
+  padding-right: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border: 1px solid rgb(229, 231, 235);
+  background: rgb(249, 250, 251);
+  border-radius: 0.75rem;
+  outline: none;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.login-input:focus {
+  ring: 2px;
+  ring-color: rgb(59, 130, 246);
+  border-color: transparent;
+  background: white;
+}
+
+.login-input::placeholder {
+  color: rgb(107, 114, 128);
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgb(30, 64, 175);
+  color: white;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 15px -3px rgba(30, 64, 175, 0.3);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+  background: rgb(30, 58, 138);
+  box-shadow: 0 15px 25px -5px rgba(30, 64, 175, 0.4);
+}
+
+.login-submit-btn:active:not(:disabled) {
+  background: rgb(15, 23, 42);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login-submit-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.login-spinner {
+  animation: spin 1s linear infinite;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-error {
+  background: rgb(254, 242, 242);
+  border: 1px solid rgb(254, 226, 226);
+  color: rgb(220, 38, 38);
+  padding: 12px 16px;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.login-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(229, 231, 235);
+  text-align: center;
+}
+
+.login-footer-text {
+  font-size: 0.75rem;
+  color: rgb(156, 163, 175);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.login-footer-bold {
+  font-weight: 600;
+  color: rgb(107, 114, 128);
+}

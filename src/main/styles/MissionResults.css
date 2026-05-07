@@ -1,0 +1,789 @@
+/* ========================================
+   MISSION RESULTS - STYLES
+   ======================================== */
+
+.mission-results-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0051BA 0%, #1a3a5c 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  font-family: 'Press Start 2P', cursive;
+  color: #000;
+  overflow-x: hidden;
+}
+
+/* Company Logo */
+.company-logo-container-results {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-logo-results {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Results Wrapper */
+.results-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 42px 32px 28px;
+}
+
+/* ========================================
+   LEFT SECTION - RESULT
+   ======================================== */
+
+.results-left-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.felicitaciones-section {
+  background: white;
+  border-radius: 20px;
+  padding: 18px 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 860px;
+  width: 100%;
+}
+
+.felicitaciones-title {
+  font-size: 20px;
+  color: #FF0000;
+  margin: 0 0 4px;
+  text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
+
+.felicitaciones-subtitle {
+  font-size: 10px;
+  color: #666;
+  margin: 0 0 10px;
+}
+
+/* Character Celebration */
+.character-celebration {
+  margin: 8px 0 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.pikachu-celebration {
+  max-width: 92px;
+  height: auto;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Score Box */
+.score-box {
+  background: linear-gradient(135deg, #0051BA 0%, #1a3a5c 100%);
+  border-radius: 15px;
+  padding: 10px;
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.score-item {
+  background: white;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-label {
+  font-size: 9px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  font-size: 18px;
+  color: #FF0000;
+  font-weight: bold;
+}
+
+.score-percentage {
+  font-size: 18px;
+  color: #0051BA;
+  font-weight: bold;
+}
+
+/* Status Badge */
+.status-badge {
+  border-radius: 15px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-badge.approved {
+  background: linear-gradient(135deg, #00C851 0%, #00A040 100%);
+  color: white;
+}
+
+.status-badge.not-approved {
+  background: linear-gradient(135deg, #FF4444 0%, #CC0000 100%);
+  color: white;
+}
+
+.status-icon {
+  font-size: 22px;
+}
+
+.status-text {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.status-subtitle {
+  font-size: 8px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* Mission Completed */
+.mission-completed {
+  margin: 12px 0;
+  padding: 8px 10px;
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.mission-completed-text {
+  font-size: 9px;
+  color: #666;
+  margin: 0 0 5px;
+}
+
+.mission-completed-name {
+  font-size: 10px;
+  color: #FF0000;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Buttons */
+.results-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.btn-summary,
+.btn-download {
+  padding: 8px 14px;
+  font-size: 9px;
+  font-family: 'Press Start 2P', cursive;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-summary {
+  background: #0051BA;
+  color: white;
+}
+
+.btn-summary:hover {
+  background: #003d8b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 81, 186, 0.4);
+}
+
+.btn-download {
+  background: #00C851;
+  color: white;
+}
+
+.btn-download:hover:not(.disabled) {
+  background: #00A040;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 200, 81, 0.4);
+}
+
+.btn-download.disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-back-home {
+  background: #FF8C00;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  font-size: 9px;
+  font-family: 'Press Start 2P', cursive;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-back-home:hover {
+  background: #e67e00;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+}
+
+/* ========================================
+   RIGHT SECTION - CERTIFICATE
+   ======================================== */
+
+.results-right-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* PDF Preview Container */
+.pdf-preview-container {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+  height: 460px;
+  max-width: 1240px;
+  margin: 0 auto;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-preview-title {
+  font-size: 12px;
+  color: #333;
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 1px;
+}
+
+.pdf-iframe {
+  flex: 1;
+  border: 2px solid #8B7500;
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+}
+
+.pdf-loading {
+  font-size: 12px;
+  color: #0051BA;
+  text-align: center;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Certificado HTML oculto (para generar PDF) */
+.certificate-preview-hidden {
+  display: none;
+}
+
+.certificate-border {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 2px dashed #8B7500;
+  border-radius: 5px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Certificate Header */
+.certificate-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #8B7500;
+  padding-bottom: 15px;
+}
+
+.certificate-title {
+  font-size: 28px;
+  color: #FF0000;
+  margin: 0 0 5px;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 2px rgba(255, 0, 0, 0.2);
+}
+
+.certificate-subtitle {
+  font-size: 12px;
+  color: #0051BA;
+  margin: 0 0 8px;
+  letter-spacing: 1px;
+}
+
+.certificate-tagline {
+  font-size: 10px;
+  color: #666;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* Certificate Body */
+.certificate-body {
+  text-align: center;
+}
+
+.certificate-intro {
+  margin: 20px 0 15px;
+  font-size: 9px;
+  color: #333;
+}
+
+.certificate-recipient {
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(0, 81, 186, 0.05);
+  border-radius: 5px;
+}
+
+.recipient-name {
+  font-size: 14px;
+  color: #FF0000;
+  font-weight: bold;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.recipient-dni {
+  font-size: 9px;
+  color: #666;
+  margin: 0;
+}
+
+.recipient-dni span {
+  font-weight: bold;
+  color: #333;
+}
+
+.certificate-achievement {
+  margin: 15px 0;
+  font-size: 9px;
+  color: #333;
+  font-style: italic;
+}
+
+/* Certificate Mission Box */
+.certificate-mission-box {
+  background: linear-gradient(135deg, rgba(0, 81, 186, 0.1), rgba(255, 0, 0, 0.1));
+  border: 2px solid #0051BA;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.mission-label {
+  font-size: 12px;
+  color: #FF0000;
+  font-weight: bold;
+  margin: 0 0 8px;
+  letter-spacing: 1px;
+}
+
+.mission-score {
+  font-size: 10px;
+  color: #0051BA;
+  margin: 0;
+  font-weight: bold;
+}
+
+.certificate-content {
+  margin: 15px 0;
+  font-size: 8px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.certificate-date {
+  margin: 20px 0 15px;
+  font-size: 9px;
+  color: #666;
+  font-weight: bold;
+}
+
+/* Certificate Footer */
+.certificate-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 2px solid #8B7500;
+  align-items: start;
+}
+
+.footer-seal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.seal-text {
+  font-size: 16px;
+  color: #FF0000;
+  border: 2px solid #FF0000;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-weight: bold;
+  font-size: 10px;
+  text-align: center;
+}
+
+.footer-signature {
+  text-align: center;
+}
+
+.signature-line {
+  border-top: 1px solid #333;
+  margin: 0 0 5px;
+  padding-top: 5px;
+  font-size: 9px;
+  color: #333;
+  height: 20px;
+}
+
+.signature-name {
+  font-size: 8px;
+  color: #666;
+  margin: 0;
+}
+
+.footer-code {
+  text-align: center;
+  font-size: 7px;
+}
+
+.code-label {
+  margin: 0 0 5px;
+  color: #666;
+}
+
+.code-value {
+  margin: 0;
+  color: #333;
+  font-weight: bold;
+}
+
+/* No Approval Message */
+.no-approval-message {
+  background: white;
+  border-radius: 20px;
+  padding: 50px 40px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.no-approval-message h3 {
+  font-size: 24px;
+  color: #FF4444;
+  margin: 0 0 20px;
+}
+
+.no-approval-message p {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 15px;
+  line-height: 1.6;
+}
+
+.no-approval-message strong {
+  color: #FF0000;
+  font-size: 14px;
+}
+
+.retry-message {
+  background: #FFF3CD;
+  border-left: 4px solid #FF8C00;
+  padding: 15px;
+  margin: 20px 0 25px !important;
+  border-radius: 5px;
+}
+
+.btn-retry {
+  background: #0051BA;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 12px;
+  font-family: 'Press Start 2P', cursive;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+
+.btn-retry:hover {
+  background: #003d8b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 81, 186, 0.4);
+}
+
+/* Footer */
+.footer-section-results {
+  text-align: center;
+  padding: 20px;
+  color: white;
+  font-size: 10px;
+}
+
+.footer-text {
+  margin: 0;
+}
+
+.footer-brand {
+  color: #00C851;
+  font-weight: bold;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .results-wrapper {
+    gap: 16px;
+    padding: 32px 20px 20px;
+  }
+
+  .felicitaciones-section {
+    max-width: 100%;
+  }
+
+  .pdf-preview-container {
+    max-width: 100%;
+    height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mission-results-container {
+    padding: 10px;
+  }
+
+  .results-wrapper {
+    padding: 50px 10px 20px;
+    gap: 15px;
+  }
+
+  .felicitaciones-section {
+    padding: 25px;
+  }
+
+  .felicitaciones-title {
+    font-size: 20px;
+  }
+
+  .certificate-preview {
+    padding: 20px 15px;
+    font-size: 9px;
+  }
+
+  .certificate-title {
+    font-size: 20px;
+  }
+
+  .score-box {
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .pikachu-celebration {
+    max-width: 100px;
+  }
+
+  .certificate-header {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+  }
+
+  .certificate-footer {
+    gap: 10px;
+  }
+
+  .seal-text {
+    width: 50px;
+    height: 50px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-wrapper {
+    padding: 40px 5px 15px;
+  }
+
+  .felicitaciones-section {
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .felicitaciones-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .felicitaciones-subtitle {
+    font-size: 11px;
+  }
+
+  .score-box {
+    padding: 10px;
+    margin: 15px 0;
+  }
+
+  .score-item {
+    padding: 10px;
+  }
+
+  .score-value,
+  .score-percentage {
+    font-size: 20px;
+  }
+
+  .score-label {
+    font-size: 10px;
+  }
+
+  .status-badge {
+    padding: 15px;
+    margin: 15px 0;
+  }
+
+  .status-text {
+    font-size: 14px;
+  }
+
+  .status-icon {
+    font-size: 28px;
+  }
+
+  .certificate-preview {
+    padding: 15px 10px;
+    border: 2px solid #8B7500;
+    font-size: 8px;
+  }
+
+  .certificate-title {
+    font-size: 16px;
+    margin: 0 0 3px;
+  }
+
+  .certificate-subtitle {
+    font-size: 10px;
+  }
+
+  .certificate-tagline {
+    font-size: 8px;
+  }
+
+  .recipient-name {
+    font-size: 11px;
+  }
+
+  .results-buttons {
+    gap: 8px;
+  }
+
+  .btn-summary,
+  .btn-download,
+  .btn-back-home {
+    padding: 10px 12px;
+    font-size: 9px;
+  }
+
+  .mission-completed {
+    padding: 10px;
+    margin: 15px 0;
+  }
+
+  .certificate-footer {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+  .seal-text {
+    width: 45px;
+    height: 45px;
+    font-size: 7px;
+  }
+
+  .no-approval-message {
+    padding: 25px 15px;
+  }
+
+  .no-approval-message h3 {
+    font-size: 16px;
+  }
+
+  .no-approval-message p {
+    font-size: 10px;
+  }
+}

@@ -175,7 +175,7 @@ const Usuarios = () => {
             <Sidebar />
             <Header />
 
-            <main className="md:ml-64 pt-16">
+            <main className="ml-0 md:ml-64 pt-16">
                 <div className="p-6">
 
                     {/* Encabezado */}
@@ -193,7 +193,7 @@ const Usuarios = () => {
                     </div>
 
                     {/* Tarjeta tabla */}
-                    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-x-auto max-w-full">
 
                         {/* Barra superior */}
                         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">

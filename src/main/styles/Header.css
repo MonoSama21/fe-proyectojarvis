@@ -1,0 +1,187 @@
+/* Header.css - Estilos para el componente Header */
+
+.header-dashboard {
+  left: 0;
+  right: 0;
+}
+
+@media (min-width: 768px) {
+  .header-dashboard {
+    left: 16rem; /* 256px */
+    width: calc(100% - 16rem); 
+  }
+}
+.header-left {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .header-left {
+    display: flex;
+  }
+}
+
+.header-divider {
+  width: 4px;
+  height: 1.25rem;
+  background: rgb(30, 64, 175);
+  border-radius: 9999px;
+}
+
+.header-title {
+  color: rgb(107, 114, 128);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.header-mobile-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .header-mobile-content {
+    display: none;
+  }
+}
+
+.header-mobile-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.header-mobile-title {
+  color: rgb(30, 58, 138);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .header-right {
+    gap: 16px;
+  }
+}
+
+.header-config-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 0.75rem;
+  background: none;
+  border: none;
+  color: rgb(107, 114, 128);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.header-config-btn:hover {
+  color: rgb(30, 64, 175);
+  background: rgb(240, 249, 255);
+}
+
+.header-config-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.header-config-text {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .header-config-text {
+    display: inline;
+  }
+}
+
+.header-divider-v {
+  display: none;
+  width: 1px;
+  height: 1.5rem;
+  background: rgb(229, 231, 235);
+}
+
+@media (min-width: 768px) {
+  .header-divider-v {
+    display: block;
+  }
+}
+
+.header-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 0.75rem;
+  background: rgb(240, 249, 255);
+  border: 1px solid rgb(219, 234, 254);
+}
+
+.header-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: rgb(30, 64, 175);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.header-user-details {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .header-user-details {
+    display: block;
+  }
+}
+
+.header-user-name {
+  color: rgb(30, 58, 138);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.header-user-role {
+  color: rgb(96, 165, 250);
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.header-user-email {
+  color: rgb(96, 165, 250);
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}

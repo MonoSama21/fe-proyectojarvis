@@ -1,0 +1,90 @@
+<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Body (Pikachu) -->
+  <ellipse cx="100" cy="150" rx="70" ry="80" fill="#FFDE00" stroke="#000" stroke-width="2"/>
+  
+  <!-- Head -->
+  <circle cx="100" cy="80" r="50" fill="#FFDE00" stroke="#000" stroke-width="2"/>
+  
+  <!-- Left ear -->
+  <ellipse cx="75" cy="25" rx="18" ry="35" fill="#FFDE00" stroke="#000" stroke-width="2" transform="rotate(-30 75 25)"/>
+  <ellipse cx="75" cy="25" rx="8" ry="20" fill="#000" transform="rotate(-30 75 25)"/>
+  
+  <!-- Right ear -->
+  <ellipse cx="125" cy="25" rx="18" ry="35" fill="#FFDE00" stroke="#000" stroke-width="2" transform="rotate(30 125 25)"/>
+  <ellipse cx="125" cy="25" rx="8" ry="20" fill="#000" transform="rotate(30 125 25)"/>
+  
+  <!-- Left cheek -->
+  <circle cx="55" cy="75" r="18" fill="#FF6B6B" opacity="0.7"/>
+  
+  <!-- Right cheek -->
+  <circle cx="145" cy="75" r="18" fill="#FF6B6B" opacity="0.7"/>
+  
+  <!-- Left eye -->
+  <circle cx="75" cy="65" r="8" fill="#000"/>
+  <circle cx="76" cy="62" r="3" fill="#fff"/>
+  
+  <!-- Right eye -->
+  <circle cx="125" cy="65" r="8" fill="#000"/>
+  <circle cx="126" cy="62" r="3" fill="#fff"/>
+  
+  <!-- Mouth -->
+  <path d="M 100 85 Q 95 95 90 93" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 100 85 Q 105 95 110 93" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Tail -->
+  <path d="M 160 160 Q 190 150 185 100" stroke="#FFDE00" stroke-width="25" fill="none" stroke-linecap="round"/>
+  <path d="M 160 160 Q 190 150 185 100" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 185 100 L 175 85 L 180 105" fill="#8B4513" stroke="#000" stroke-width="1"/>
+  
+  <!-- Left hand -->
+  <ellipse cx="65" cy="185" rx="15" ry="25" fill="#FFDE00" stroke="#000" stroke-width="2"/>
+  
+  <!-- Right hand -->
+  <ellipse cx="135" cy="185" rx="15" ry="25" fill="#FFDE00" stroke="#000" stroke-width="2"/>
+  
+  <!-- Left foot -->
+  <ellipse cx="75" cy="230" rx="20" ry="15" fill="#8B4513" stroke="#000" stroke-width="2"/>
+  
+  <!-- Right foot -->
+  <ellipse cx="125" cy="230" rx="20" ry="15" fill="#8B4513" stroke="#000" stroke-width="2"/>
+  
+  <!-- SST Safety Helmet (Casco) -->
+  <g id="helmet">
+    <!-- Helmet main -->
+    <path d="M 60 35 Q 60 15 100 10 Q 140 15 140 35 Q 140 45 100 50 Q 60 45 60 35" fill="#FF4444" stroke="#000" stroke-width="2.5"/>
+    
+    <!-- Helmet visor/brim -->
+    <ellipse cx="100" cy="50" rx="50" ry="12" fill="#FF6666" stroke="#000" stroke-width="2"/>
+    
+    <!-- Safety stripe on helmet -->
+    <rect x="70" y="25" width="60" height="4" fill="#FFFF00" stroke="#000" stroke-width="1.5" rx="2"/>
+    
+    <!-- Helmet reflection/shine -->
+    <ellipse cx="85" cy="25" rx="12" ry="8" fill="#FF9999" opacity="0.6"/>
+    
+    <!-- Chin strap -->
+    <line x1="70" y1="45" x2="65" y2="70" stroke="#000" stroke-width="2"/>
+    <line x1="130" y1="45" x2="135" y2="70" stroke="#000" stroke-width="2"/>
+    
+    <!-- SST Logo on helmet -->
+    <g id="sst-logo">
+      <text x="100" y="40" font-size="14" font-weight="bold" fill="#FFFF00" text-anchor="middle" font-family="Arial">SST</text>
+    </g>
+  </g>
+  
+  <!-- Arms raised in victory pose -->
+  <g id="left-arm">
+    <rect x="50" y="140" width="15" height="45" fill="#FFDE00" stroke="#000" stroke-width="2" rx="7" transform="rotate(-35 57 140)"/>
+    <circle cx="40" cy="120" r="10" fill="#8B4513" stroke="#000" stroke-width="1.5"/>
+  </g>
+  
+  <g id="right-arm">
+    <rect x="135" y="140" width="15" height="45" fill="#FFDE00" stroke="#000" stroke-width="2" rx="7" transform="rotate(35 142 140)"/>
+    <circle cx="160" cy="120" r="10" fill="#8B4513" stroke="#000" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Electrical marks (Pikachu lightning) -->
+  <g id="electricity" opacity="0.7">
+    <path d="M 165 150 L 175 165 L 168 170 L 180 190" stroke="#FF0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

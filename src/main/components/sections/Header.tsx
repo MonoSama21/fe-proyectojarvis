@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import '../../styles/Home.css';
 
 const Header: React.FC = () => {
     const navigate = useNavigate();
@@ -9,17 +10,19 @@ const Header: React.FC = () => {
     const displayName = userName.charAt(0).toUpperCase() + userName.slice(1);
 
     return (
+        <div className="">
+
         <header className="fixed top-0 left-0 md:left-64 right-0 h-16 bg-white border-b border-gray-100 shadow-sm z-30 flex items-center justify-between px-4 md:px-8" id="header-dashboard">
             {/* Lado izquierdo - título de página (opcional) */}
             <div className="hidden md:flex items-center gap-2">
                 <div className="w-1 h-5 bg-blue-700 rounded-full"></div>
-                <span className="text-gray-500 text-sm font-medium">Sistema de Control de Maquinarias - SOBITEC</span>
+                <span className="text-gray-500 text-sm font-medium">Sistema de Control de Evaluaciones SST  - INDRA GROUP</span>
             </div>
 
             {/* Mobile - logo/nombre del sistema */}
             <div className="flex md:hidden items-center gap-2">
-                <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1772813164/logoGP_c0bsos.png" alt="Logo" className="w-8 h-8 object-contain" />
-                <span className="text-blue-900 font-bold text-sm">SIAQR UGEL</span>
+                <img src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778124328/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_6_e2s5ut.png" alt="Logo" className="w-8 h-8 object-contain" />
+                <span className="text-blue-900 font-bold text-sm">INDRA GROUP</span>
             </div>
 
             {/* Lado derecho - usuario y configuración */}
@@ -56,6 +59,8 @@ const Header: React.FC = () => {
                 </div>
             </div>
         </header>
+        </div>
+
     );
 };
 

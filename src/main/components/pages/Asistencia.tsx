@@ -444,7 +444,7 @@ const Asistencia = () => {
             <Sidebar />
             <Header />
 
-            <main className="md:ml-64 pt-16 p-6">
+            <main className="ml-0 md:ml-64 pt-16 p-6">
                 <div className="max-w-4xl mx-auto">
                     {/* Título */}
                     <div className="mb-6 mt-6">

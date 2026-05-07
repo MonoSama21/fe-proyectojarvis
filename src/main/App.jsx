@@ -3,6 +3,10 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import GameStart from './components/pages/GameStart'
+import MissionSelection from './components/pages/MissionSelection'
+import MissionQuiz from './components/pages/MissionQuiz'
+import MissionResults from './components/pages/MissionResults'
 import Login from './components/pages/Login'
 import Home from './components/pages/Home'
 import NotFound from './components/pages/NotFound'
@@ -16,6 +20,7 @@ import Cargos from './components/pages/DatosMaestros/Cargos'
 import Distritos from './components/pages/DatosMaestros/Distritos'
 import InstitucionesEducativas from './components/pages/DatosMaestros/InstitucionesEducativas'
 import SistemaControl from './components/pages/SistemaControl'
+import Registros from './components/pages/Registros'
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem('authToken'))
@@ -35,15 +40,35 @@ function App() {
     <Router>
       <div className="min-h-screen flex flex-col">
         <Routes>
-          {/* Ruta de Login sin Navbar ni Footer */}
+          {/* Ruta de Landing Page - SSTMON Game */}
+          <Route 
+            path="/" 
+            element={<GameStart />} 
+          />
+
+          {/* Ruta de Selección de Misiones */}
+          <Route 
+            path="/mission-selection" 
+            element={<MissionSelection />} 
+          />
+
+          {/* Ruta de Quiz de Misión */}
+          <Route 
+            path="/mission-quiz/:missionId" 
+            element={<MissionQuiz />} 
+          />
+
+          {/* Ruta de Resultados de Misión */}
+          <Route 
+            path="/mission-results/:missionId/:score/:total" 
+            element={<MissionResults />} 
+          />
+
+          {/* Ruta de Login para Administrador */}
           <Route 
             path="/login" 
             element={<Login onLoginSuccess={handleLoginSuccess} />} 
           />
-          
-
-          {/* Redirección de la ruta principal a /login */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
 
           {/* Rutas del Dashboard - Protegidas */}
           <Route 
@@ -105,6 +130,15 @@ function App() {
             element={
               <ProtectedRoute>
                 <SistemaControl />
+              </ProtectedRoute>
+            } 
+          />
+
+          <Route 
+            path="/dashboard/registros" 
+            element={
+              <ProtectedRoute>
+                <Registros />
               </ProtectedRoute>
             } 
           />

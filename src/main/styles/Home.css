@@ -1,0 +1,113 @@
+/* ====== LAYOUT GENERAL ====== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+/* ====== SIDEBAR ====== */
+/* Ya lo tienes fixed, solo respetamos su espacio */
+
+/* ====== CONTENIDO PRINCIPAL ====== */
+.layout-content {
+  flex: 1;
+  margin-left: 0;
+}
+
+/* En desktop dejamos espacio para sidebar */
+@media (min-width: 768px) {
+  .layout-content {
+    margin-left: 16rem; /* 256px */
+  }
+}
+
+/* ====== HEADER ====== */
+.layout-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rem;
+  z-index: 30;
+}
+
+/* Ajuste en desktop para no invadir sidebar */
+@media (min-width: 768px) {
+  .layout-header {
+    left: 16rem;
+    width: calc(100% - 16rem);
+  }
+}
+
+/* ====== MAIN ====== */
+.layout-main {
+  padding: 1.5rem;
+  padding-top: 5rem; /* espacio header */
+}
+
+/* ====== CONTENEDOR ====== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ====== TARJETAS ====== */
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* ====== TABLA ====== */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  color: white;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ====== BADGES ====== */
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ====== LOADER ====== */
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
