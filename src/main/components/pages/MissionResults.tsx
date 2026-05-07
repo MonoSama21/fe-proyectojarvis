@@ -309,7 +309,7 @@ export function MissionResults() {
           <div className="results-right-section">
             {pdfDataUrl ? (
               <div className="pdf-preview-container">
-                <h3 className="pdf-preview-title">Vista Previa PDF</h3>
+                <h3 className="pdf-preview-title">CERTIFICADO DE CULIMNACIÓN</h3>
                 <iframe
                   src={pdfDataUrl}
                   className="pdf-iframe"
@@ -317,7 +317,17 @@ export function MissionResults() {
                 />
               </div>
             ) : (
-              <p className="pdf-loading">Generando PDF...</p>
+              <div className="pdf-loading" role="status" aria-live="polite">
+                <div className="pdf-spinner" aria-hidden="true">
+                  <span className="pdf-spinner-ring pdf-spinner-ring-one" />
+                  <span className="pdf-spinner-ring pdf-spinner-ring-two" />
+                  <span className="pdf-spinner-core" />
+                </div>
+                <div className="pdf-loading-text">
+                  <span className="pdf-loading-title">Generando PDF...</span>
+                  <span className="pdf-loading-subtitle">Preparando tu certificado</span>
+                </div>
+              </div>
             )}
 
             {/* Certificado HTML oculto para generar PDF */}

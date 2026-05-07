@@ -21,6 +21,7 @@ export interface CertificateConfig {
   gameLogo: string;
   // Logo personalizado opcional (p.ej. public/assets/sstmon.png)
   customLogo?: string;
+  firmacustom?: string;
   certificateTitle: string;
   subtitle: string;
   headerColor: {
@@ -45,6 +46,7 @@ export const DEFAULT_CERTIFICATE_CONFIG: CertificateConfig = {
   gameLogo: '',
   customLogo: '/assets/sstmon.jpg',
   certificateTitle: 'SSTMON',
+  firmacustom: '/assets/FIRMACRISTIAN.jpg',
   subtitle: '¡ATRAPA EL RIESGO!',
   headerColor: { r: 255, g: 0, b: 0 },
   accentColor: { r: 0, g: 81, b: 186 },
