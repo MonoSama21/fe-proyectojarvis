@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import * as XLSX from "xlsx";
 import Sidebar from "../sections/Sidebar";
 import Header from "../sections/Header";
 import apiClient from "../../services/apiClient";
@@ -38,7 +39,7 @@ const RegistrosPage = () => {
         params: {
           all: true,
           page: 1,
-          limite: 10000,
+          limit: 10000,
         },
       });
 
@@ -60,6 +61,27 @@ const RegistrosPage = () => {
 
   const handleRefresh = () => {
     obtenerRegistros();
+  };
+
+  const handleDownloadExcel = () => {
+    if (registros.length === 0) return;
+
+    const dataForExcel = registros.map((registro) => ({
+      ID: registro.id,
+      Nombre: registro.nombreCompleto,
+      DNI: registro.dni,
+      Cargo: registro.cargo,
+      Mision: registro.missionName,
+      Puntaje: `${registro.score}/${registro.total}`,
+      Porcentaje: `${registro.percentage}%`,
+      Resultado: registro.approved ? "Aprobado" : "Desaprobado",
+      Fecha: formatearFecha(registro.completedAt),
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(dataForExcel);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Registros");
+    XLSX.writeFile(workbook, `registros_misiones_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
   // 🔎 filtrado
@@ -110,10 +132,28 @@ const RegistrosPage = () => {
           <div className="container">
 
             {/* HEADER + BOTÓN */}
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "20px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
               <h1 style={{ fontSize: "24px", fontWeight: "bold" }}>
                 REGISTRO DE MISIONES
               </h1>
+
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                <button
+                  onClick={handleDownloadExcel}
+                  disabled={registros.length === 0}
+                  style={{
+                    padding: "8px 14px",
+                    background: registros.length === 0 ? "#9ca3af" : "#16a34a",
+                    color: "white",
+                    borderRadius: "8px",
+                    border: "none",
+                    cursor: registros.length === 0 ? "not-allowed" : "pointer",
+                    fontSize: "14px",
+                    fontWeight: "500"
+                  }}
+                >
+                  Descargar Excel
+                </button>
 
               <button
                 onClick={handleRefresh}
@@ -130,6 +170,7 @@ const RegistrosPage = () => {
               >
                 Actualizar
               </button>
+              </div>
             </div>
 
             {/* FILTROS */}
