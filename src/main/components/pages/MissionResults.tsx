@@ -11,9 +11,8 @@ interface UserData {
 }
 
 const MISSION_NAMES: Record<number, string> = {
-  1: 'TRABAJO EN ALTURA',
-  2: 'TRABAJOS EN VÍA PÚBLICA',
-  3: 'ENERGÍAS PELIGROSAS'
+  1: 'PERSONAL ADMINISTRATIVO',
+  2: 'PERSONAL OPERATIVO'
 };
 
 const MISSION_COLORS: Record<number, string> = {
