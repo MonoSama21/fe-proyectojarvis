@@ -360,7 +360,9 @@ export function MissionQuiz() {
   const handleNext = () => {
     if (isLastQuestion) {
       const percentage = (score / questions.length) * 100;
-      navigate(`/mission-results/${mission}/${score}/${questions.length}`);
+      navigate(`/mission-results/${mission}`, {
+        state: { score, total: questions.length }
+      });
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
       setSelectedAnswer(null);

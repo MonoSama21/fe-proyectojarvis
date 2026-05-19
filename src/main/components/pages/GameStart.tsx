@@ -131,6 +131,7 @@ export function GameStart() {
                 DNI
               </label>
               <input
+                maxLength={8}
                 type="text"
                 id="dni"
                 name="dni"

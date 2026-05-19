@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import '../../styles/MissionResults.css';
 import apiClient from '../../services/apiClient';
 import { CertificateData, getCertificateDataUrl } from '../utils/certificate';
@@ -30,11 +30,17 @@ const MISSION_POKEBALLES: Record<number, string> = {
 
 export function MissionResults() {
   const navigate = useNavigate();
-  const { missionId, score, total } = useParams<{
-    missionId: string;
-    score: string;
-    total: string;
-  }>();
+  const location = useLocation();
+  const { missionId } = useParams<{ missionId: string }>();
+
+  // Validación de seguridad: score y total DEBEN venir via state, no URL
+  const state = location.state as { score?: number; total?: number } | null;
+  
+  if (!state || state.score === undefined || state.total === undefined) {
+    // Si no existen score/total en state, redirigir a home (intento de acceso directo con URL falsa)
+    navigate('/');
+    return null;
+  }
 
   const [userData, setUserData] = useState<UserData | null>(null);
   const [pdfDataUrl, setPdfDataUrl] = useState<string>('');
@@ -43,8 +49,8 @@ export function MissionResults() {
   const [registrationError, setRegistrationError] = useState<string>('');
   
   const missionNum = parseInt(missionId || '1');
-  const scoreNum = parseInt(score || '0');
-  const totalNum = parseInt(total || '10');
+  const scoreNum = state?.score ?? 0;
+  const totalNum = state?.total ?? 10;
 
   // Variables calculadas (ANTES de los useEffect)
   const percentage = totalNum > 0 ? Math.round((scoreNum / totalNum) * 100) : 0;
@@ -68,6 +74,20 @@ export function MissionResults() {
   // Registrar la misión completada en el backend
   const registerMissionCompletion = async () => {
     if (!userData || isRegistering || isRegistered) return;
+
+    // Idempotency guard: check localStorage to avoid duplicate sends on reload
+    const registroKey = `registro_sent_${userData.dni}_${missionNum}`;
+    try {
+      const stored = localStorage.getItem(registroKey);
+      if (stored) {
+        // Already sent previously — mark as registered and skip
+        setIsRegistered(true);
+        return;
+      }
+    } catch (err) {
+      // ignore localStorage errors and continue
+      console.warn('localStorage check failed:', err);
+    }
 
     setIsRegistering(true);
     setRegistrationError('');
@@ -93,6 +113,16 @@ export function MissionResults() {
       if (response.data.success) {
         console.log('Misión registrada exitosamente:', response.data.registro);
         setIsRegistered(true);
+        // mark in localStorage to prevent duplicate submissions on reload
+        try {
+          const payloadToStore = {
+            id: response.data.registro?.id ?? true,
+            ts: Date.now()
+          };
+          localStorage.setItem(registroKey, JSON.stringify(payloadToStore));
+        } catch (err) {
+          console.warn('localStorage write failed:', err);
+        }
       }
     } catch (error: any) {
       console.error('Error registrando misión:', error);

@@ -60,7 +60,7 @@ function App() {
 
           {/* Ruta de Resultados de Misión */}
           <Route 
-            path="/mission-results/:missionId/:score/:total" 
+            path="/mission-results/:missionId" 
             element={<MissionResults />} 
           />
 
