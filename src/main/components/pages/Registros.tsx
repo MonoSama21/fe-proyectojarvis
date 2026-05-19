@@ -5,6 +5,16 @@ import Header from "../sections/Header";
 import apiClient from "../../services/apiClient";
 import '../../styles/RegistrosLayout.css';
 
+interface Answer {
+  questionId: number;
+  question: string;
+  userAnswer: string;
+  userAnswerText: string;
+  correctAnswer: string;
+  correctAnswerText: string;
+  isCorrect: boolean;
+}
+
 interface Registro {
   id: number;
   nombreCompleto: string;
@@ -16,6 +26,7 @@ interface Registro {
   percentage: number;
   approved: boolean;
   completedAt: string;
+  answers?: Answer[];
 }
 
 const RegistrosPage = () => {
@@ -23,6 +34,9 @@ const RegistrosPage = () => {
   const [loading, setLoading] = useState(true);
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
+  const [showModal, setShowModal] = useState(false);
+  const [selectedAnswers, setSelectedAnswers] = useState<Answer[]>([]);
+  const [selectedRegistro, setSelectedRegistro] = useState<Registro | null>(null);
 
   // 🔍 filtros
   const [buscar, setBuscar] = useState("");
@@ -37,9 +51,8 @@ const RegistrosPage = () => {
     try {
       const res = await apiClient.get("/registros", {
         params: {
-          all: true,
-          page: 1,
-          limit: 10000,
+          pagina: 1,
+          limite: 10000,
         },
       });
 
@@ -50,10 +63,16 @@ const RegistrosPage = () => {
           ? payload.items
           : [];
 
-      setRegistros(items);
+      // Asegurar que cada registro tenga el campo answers
+      const registrosConAnswers = items.map((reg: any) => ({
+        ...reg,
+        answers: reg.answers || []
+      }));
+
+      setRegistros(registrosConAnswers);
       setPaginaActual(1);
     } catch (err) {
-      console.error(err);
+      console.error('Error al obtener registros:', err);
     } finally {
       setLoading(false);
     }
@@ -118,6 +137,20 @@ const RegistrosPage = () => {
 
   const formatearFecha = (fecha: string) =>
     new Date(fecha).toLocaleString("es-ES");
+
+  const openDetailModal = (registro: Registro) => {
+    setSelectedRegistro(registro);
+    const answersData = registro.answers && Array.isArray(registro.answers) ? registro.answers : [];
+    console.log('Abriendo modal con respuestas:', answersData);
+    setSelectedAnswers(answersData);
+    setShowModal(true);
+  };
+
+  const closeDetailModal = () => {
+    setShowModal(false);
+    setSelectedAnswers([]);
+    setSelectedRegistro(null);
+  };
 
   return (
     <div className="layout">
@@ -233,6 +266,7 @@ const RegistrosPage = () => {
                         <th>%</th>
                         <th>Resultado</th>
                         <th>Fecha</th>
+                        <th>Detalle</th>
                       </tr>
                     </thead>
 
@@ -252,6 +286,44 @@ const RegistrosPage = () => {
                             </span>
                           </td>
                           <td>{formatearFecha(r.completedAt)}</td>
+                          <td>
+                            <button
+                              onClick={() => openDetailModal(r)}
+                              aria-label="Ver detalle"
+                              title="Ver detalle"
+                              style={{
+                                padding: "6px 10px",
+                                background: "#3b82f6",
+                                color: "white",
+                                border: "none",
+                                borderRadius: "6px",
+                                cursor: "pointer",
+                                fontSize: "12px",
+                                fontWeight: "500",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                lineHeight: 0
+                              }}
+                            >
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                              </svg>
+                            </button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -352,6 +424,216 @@ const RegistrosPage = () => {
 
           </div>
         </main>
+
+        {/* MODAL DE DETALLES */}
+        {showModal && (
+          <div style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 1000
+          }}>
+            <div style={{
+              background: "white",
+              borderRadius: "12px",
+              maxWidth: "900px",
+              width: "90%",
+              maxHeight: "90vh",
+              overflow: "auto",
+              padding: "24px"
+            }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "20px",
+                borderBottom: "2px solid #e5e7eb",
+                paddingBottom: "12px"
+              }}>
+                <h2 style={{ fontSize: "20px", fontWeight: "bold" }}>
+                  Detalles de Respuestas
+                </h2>
+                <button
+                  onClick={closeDetailModal}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    fontSize: "24px",
+                    cursor: "pointer",
+                    color: "#6b7280"
+                  }}
+                >
+                  ×
+                </button>
+              </div>
+
+              {selectedRegistro && (
+                <div style={{ marginBottom: "20px" }}>
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(2, 1fr)",
+                    gap: "12px",
+                    padding: "16px",
+                    backgroundColor: "#f9fafb",
+                    borderRadius: "8px",
+                    marginBottom: "20px"
+                  }}>
+                    <div>
+                      <span style={{ fontWeight: "600", color: "#374151" }}>Nombre:</span> {selectedRegistro.nombreCompleto}
+                    </div>
+                    <div>
+                      <span style={{ fontWeight: "600", color: "#374151" }}>DNI:</span> {selectedRegistro.dni}
+                    </div>
+                    <div>
+                      <span style={{ fontWeight: "600", color: "#374151" }}>Cargo:</span> {selectedRegistro.cargo}
+                    </div>
+                    <div>
+                      <span style={{ fontWeight: "600", color: "#374151" }}>Misión:</span> {selectedRegistro.missionName}
+                    </div>
+                    <div>
+                      <span style={{ fontWeight: "600", color: "#374151" }}>Puntaje:</span> {selectedRegistro.score}/{selectedRegistro.total}
+                    </div>
+                    <div>
+                      <span style={{ fontWeight: "600", color: "#374151" }}>Porcentaje:</span> {selectedRegistro.percentage}%
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div style={{ marginBottom: "20px" }}>
+                <h3 style={{ fontSize: "16px", fontWeight: "bold", marginBottom: "12px", color: "#1f2937" }}>
+                  Respuestas ({selectedAnswers.length} preguntas)
+                </h3>
+                
+                {selectedAnswers.length > 0 ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                    {selectedAnswers.map((answer, index) => (
+                      <div key={index} style={{
+                        padding: "16px",
+                        border: `2px solid ${answer.isCorrect ? "#10b981" : "#ef4444"}`,
+                        borderRadius: "8px",
+                        backgroundColor: answer.isCorrect ? "#f0fdf4" : "#fef2f2"
+                      }}>
+                        <div style={{
+                          marginBottom: "12px",
+                          paddingBottom: "12px",
+                          borderBottom: "1px solid #e5e7eb"
+                        }}>
+                          <p style={{
+                            fontWeight: "600",
+                            color: "#1f2937",
+                            marginBottom: "8px"
+                          }}>
+                            P{answer.questionId}: {answer.question}
+                          </p>
+                        </div>
+
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                          <div>
+                            <p style={{ fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "4px" }}>
+                              TU RESPUESTA
+                            </p>
+                            <p style={{
+                              padding: "8px 12px",
+                              backgroundColor: "white",
+                              borderRadius: "6px",
+                              border: `1px solid ${answer.isCorrect ? "#10b981" : "#ef4444"}`,
+                              fontWeight: "500",
+                              color: answer.isCorrect ? "#047857" : "#dc2626"
+                            }}>
+                              <span style={{ fontWeight: "bold", fontSize: "14px" }}>
+                                {answer.userAnswer}
+                              </span> - {answer.userAnswerText}
+                            </p>
+                            {answer.isCorrect && (
+                              <div style={{
+                                marginTop: "8px",
+                                padding: "6px 8px",
+                                backgroundColor: "#d1fae5",
+                                borderRadius: "4px",
+                                color: "#047857",
+                                fontWeight: "600",
+                                fontSize: "13px",
+                                textAlign: "center"
+                              }}>
+                                ✓ CORRECTA
+                              </div>
+                            )}
+                          </div>
+
+                          <div>
+                            <p style={{ fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "4px" }}>
+                              RESPUESTA CORRECTA
+                            </p>
+                            <p style={{
+                              padding: "8px 12px",
+                              backgroundColor: "white",
+                              borderRadius: "6px",
+                              border: "1px solid #10b981",
+                              fontWeight: "500",
+                              color: "#047857"
+                            }}>
+                              <span style={{ fontWeight: "bold", fontSize: "14px" }}>
+                                {answer.correctAnswer}
+                              </span> - {answer.correctAnswerText}
+                            </p>
+                            {!answer.isCorrect && (
+                              <div style={{
+                                marginTop: "8px",
+                                padding: "6px 8px",
+                                backgroundColor: "#fee2e2",
+                                borderRadius: "4px",
+                                color: "#dc2626",
+                                fontWeight: "600",
+                                fontSize: "13px",
+                                textAlign: "center"
+                              }}>
+                                ✗ INCORRECTA
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p style={{ color: "#6b7280", textAlign: "center", padding: "20px" }}>
+                    No hay respuestas disponibles
+                  </p>
+                )}
+              </div>
+
+              <div style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: "12px",
+                paddingTop: "20px",
+                borderTop: "1px solid #e5e7eb"
+              }}>
+                <button
+                  onClick={closeDetailModal}
+                  style={{
+                    padding: "10px 20px",
+                    background: "#6b7280",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                    fontWeight: "600"
+                  }}
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

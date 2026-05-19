@@ -324,6 +324,16 @@ const MISSION_TITLES: Record<number, string> = {
   2: 'PERSONAL OPERATIVO'
 };
 
+interface Answer {
+  questionId: number;
+  question: string;
+  userAnswer: string;
+  userAnswerText: string;
+  correctAnswer: string;
+  correctAnswerText: string;
+  isCorrect: boolean;
+}
+
 export function MissionQuiz() {
   const navigate = useNavigate();
   const { missionId } = useParams<{ missionId: string }>();
@@ -334,6 +344,7 @@ export function MissionQuiz() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [answered, setAnswered] = useState(false);
   const [score, setScore] = useState(0);
+  const [answers, setAnswers] = useState<Answer[]>([]);
 
   const currentQuestion = questions[currentQuestionIndex];
   const isLastQuestion = currentQuestionIndex === questions.length - 1;
@@ -346,10 +357,26 @@ export function MissionQuiz() {
 
   const handleSubmitAnswer = () => {
     if (selectedAnswer) {
-      const correct = currentQuestion.options.find(opt => opt.letter === selectedAnswer)?.correct;
-      if (correct) {
+      const selectedOption = currentQuestion.options.find(opt => opt.letter === selectedAnswer);
+      const correctOption = currentQuestion.options.find(opt => opt.correct);
+      const isCorrect = selectedOption?.correct ?? false;
+      
+      if (isCorrect) {
         setScore(score + 1);
       }
+
+      // Guardar la respuesta detallada
+      const newAnswer: Answer = {
+        questionId: currentQuestion.id,
+        question: currentQuestion.question,
+        userAnswer: selectedAnswer,
+        userAnswerText: selectedOption?.text || '',
+        correctAnswer: correctOption?.letter || '',
+        correctAnswerText: correctOption?.text || '',
+        isCorrect: isCorrect
+      };
+
+      setAnswers([...answers, newAnswer]);
       setAnswered(true);
     }
   };
@@ -358,7 +385,11 @@ export function MissionQuiz() {
     if (isLastQuestion) {
       const percentage = (score / questions.length) * 100;
       navigate(`/mission-results/${mission}`, {
-        state: { score, total: questions.length }
+        state: { 
+          score, 
+          total: questions.length,
+          answers: answers
+        }
       });
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);

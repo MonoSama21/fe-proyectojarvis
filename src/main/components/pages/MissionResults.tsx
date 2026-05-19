@@ -4,6 +4,16 @@ import '../../styles/MissionResults.css';
 import apiClient from '../../services/apiClient';
 import { CertificateData, getCertificateDataUrl } from '../utils/certificate';
 
+interface Answer {
+  questionId: number;
+  question: string;
+  userAnswer: string;
+  userAnswerText: string;
+  correctAnswer: string;
+  correctAnswerText: string;
+  isCorrect: boolean;
+}
+
 interface UserData {
   nombreCompleto: string;
   dni: string;
@@ -33,7 +43,7 @@ export function MissionResults() {
   const { missionId } = useParams<{ missionId: string }>();
 
   // Validación de seguridad: score y total DEBEN venir via state, no URL
-  const state = location.state as { score?: number; total?: number } | null;
+  const state = location.state as { score?: number; total?: number; answers?: Answer[] } | null;
   
   if (!state || state.score === undefined || state.total === undefined) {
     // Si no existen score/total en state, redirigir a home (intento de acceso directo con URL falsa)
@@ -50,6 +60,7 @@ export function MissionResults() {
   const missionNum = parseInt(missionId || '1');
   const scoreNum = state?.score ?? 0;
   const totalNum = state?.total ?? 10;
+  const answers = state?.answers ?? [];
 
   // Variables calculadas (ANTES de los useEffect)
   const percentage = totalNum > 0 ? Math.round((scoreNum / totalNum) * 100) : 0;
@@ -102,7 +113,8 @@ export function MissionResults() {
         total: totalNum,
         percentage: percentage,
         approved: isApproved,
-        pokeball: MISSION_POKEBALLES[missionNum]
+        pokeball: MISSION_POKEBALLES[missionNum],
+        answers: answers
       };
 
       console.log('Enviando registro de misión:', payload);
