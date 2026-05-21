@@ -3,9 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import '../../styles/GameStart.css';
 import pikasst from '../../assets/img/pikasst.svg';
 import { color } from 'html2canvas/dist/types/css/types/color';
+import { playMusic } from '../../utils/musicPlayer';
 
 export function GameStart() {
   const navigate = useNavigate();
+  const [showWelcomeModal, setShowWelcomeModal] = useState(true);
   const [formData, setFormData] = useState({
     nombreCompleto: '',
     dni: '',
@@ -14,6 +16,11 @@ export function GameStart() {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleStartAdventure = async () => {
+    setShowWelcomeModal(false);
+    await playMusic();
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -53,14 +60,14 @@ export function GameStart() {
 
     if (!formData.dni.trim()) {
       newErrors.dni = 'El DNI es requerido';
-    } else if (formData.dni.length > 15) {
-      newErrors.dni = 'El DNI no puede exceder 15 caracteres';
     } else if (!/^\d+$/.test(formData.dni)) {
       newErrors.dni = 'El DNI solo debe contener números';
+    } else if (formData.dni.length !== 8) {
+      newErrors.dni = 'El DNI debe tener exactamente 8 dígitos';
     }
 
-    if (!formData.cargo) {
-      newErrors.cargo = 'Debes seleccionar un cargo';
+    if (!formData.cargo.trim()) {
+      newErrors.cargo = 'El cargo es requerido';
     }
 
     setErrors(newErrors);
@@ -82,6 +89,79 @@ export function GameStart() {
 
   return (
     <div className="game-start-container">
+      {showWelcomeModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.72)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 2000,
+            padding: '20px'
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '520px',
+              background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+              borderRadius: '20px',
+              boxShadow: '0 24px 80px rgba(0, 0, 0, 0.35)',
+              border: '1px solid rgba(255, 255, 255, 0.7)',
+              padding: '28px',
+              textAlign: 'center'
+            }}
+          >
+            <div
+              style={{
+                width: '72px',
+                height: '72px',
+                margin: '0 auto 16px',
+                borderRadius: '50%',
+                background: 'linear-gradient(135deg, #2563eb 0%, #60a5fa 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '34px',
+                boxShadow: '0 12px 30px rgba(37, 99, 235, 0.35)'
+              }}
+            >
+              ⚔
+            </div>
+
+            <h2 style={{ fontSize: '28px', fontWeight: 800, color: '#0f172a', marginBottom: '10px' }}>
+              ¿Estás listo para esta aventura?
+            </h2>
+
+            <p style={{ fontSize: '16px', lineHeight: 1.6, color: '#475569', marginBottom: '22px' }}>
+              Prepárate para iniciar tu misión. Cuando confirmes podrás continuar con tu recorrido.
+            </p>
+
+            <button
+              type="button"
+              onClick={handleStartAdventure}
+              style={{
+                width: '100%',
+                padding: '14px 18px',
+                border: 'none',
+                borderRadius: '12px',
+                background: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)',
+                color: 'white',
+                fontWeight: 800,
+                fontSize: '16px',
+                cursor: 'pointer',
+                boxShadow: '0 14px 28px rgba(34, 197, 94, 0.28)'
+              }}
+            >
+              ESTOY LISTO
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Logo de la empresa */}
       <div className="company-logo-container">
         <img src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777963768/WhatsApp_Image_2026-05-05_at_1.48.29_AM_kexjim.jpg" alt="DEVQORA" className="company-logo" />
@@ -119,6 +199,9 @@ export function GameStart() {
                 className={`form-input ${errors.nombreCompleto ? 'error' : ''}`}
                 placeholder="Carlos Pérez"
                 value={formData.nombreCompleto}
+                onInput={(e) => {
+                  e.currentTarget.value = e.currentTarget.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '');
+                }}
                 onChange={handleInputChange}
               />
               {errors.nombreCompleto && (
@@ -132,12 +215,17 @@ export function GameStart() {
               </label>
               <input
                 maxLength={8}
-                type="text"
+                type="numeric"
+                inputMode="numeric"
+                pattern="[0-9]*"
                 id="dni"
                 name="dni"
                 className={`form-input ${errors.dni ? 'error' : ''}`}
                 placeholder="12345678"
                 value={formData.dni}
+                onInput={(e) => {
+                  e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                }}
                 onChange={handleInputChange}
               />
               {errors.dni && (
