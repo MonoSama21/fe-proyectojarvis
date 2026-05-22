@@ -196,6 +196,7 @@ export function GameStart() {
                 type="text"
                 id="nombreCompleto"
                 name="nombreCompleto"
+                autoComplete="off"  
                 className={`form-input ${errors.nombreCompleto ? 'error' : ''}`}
                 placeholder="Carlos Pérez"
                 value={formData.nombreCompleto}
@@ -217,6 +218,7 @@ export function GameStart() {
                 maxLength={8}
                 type="numeric"
                 inputMode="numeric"
+                autoComplete="off"  
                 pattern="[0-9]*"
                 id="dni"
                 name="dni"
@@ -241,6 +243,7 @@ export function GameStart() {
                 type="text"
                 id="cargo"
                 name="cargo"
+                autoComplete="off"
                 className={`form-input ${errors.cargo ? 'error' : ''}`}
                 placeholder="Supervisor"
                 value={formData.cargo}
