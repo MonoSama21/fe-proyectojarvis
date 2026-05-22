@@ -783,6 +783,57 @@ body {
 }
 
 /* =========================================
+   ESTADOS DE REGISTRO
+========================================= */
+
+.registration-success {
+  color: #22c55e;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 12px;
+  text-align: center;
+  animation: slideInDown 0.3s ease;
+}
+
+.registration-error {
+  color: #ef4444;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 12px;
+  text-align: center;
+  animation: slideInDown 0.3s ease;
+}
+
+.pokemon-btn.manual-register {
+  background: linear-gradient(135deg, #FF8C00 0%, #FF6B35 100%);
+  margin-top: 10px;
+  border: none;
+  font-size: 12px;
+  padding: 10px 12px;
+}
+
+.pokemon-btn.manual-register:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(255, 139, 0, 0.4);
+}
+
+.pokemon-btn.manual-register:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
    RESPONSIVE
 ========================================= */
 

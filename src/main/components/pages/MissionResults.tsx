@@ -43,7 +43,7 @@ export function MissionResults() {
   const { missionId } = useParams<{ missionId: string }>();
 
   // Validación de seguridad: score y total DEBEN venir via state, no URL
-  const state = location.state as { score?: number; total?: number; answers?: Answer[] } | null;
+  const state = location.state as { score?: number; total?: number; answers?: Answer[]; sessionId?: string } | null;
   
   if (!state || state.score === undefined || state.total === undefined) {
     // Si no existen score/total en state, redirigir a home (intento de acceso directo con URL falsa)
@@ -56,6 +56,7 @@ export function MissionResults() {
   const [isRegistering, setIsRegistering] = useState<boolean>(false);
   const [isRegistered, setIsRegistered] = useState<boolean>(false);
   const [registrationError, setRegistrationError] = useState<string>('');
+  const [registrationAttempts, setRegistrationAttempts] = useState<number>(0);
   
   const missionNum = parseInt(missionId || '1');
   const scoreNum = state?.score ?? 0;
@@ -63,9 +64,10 @@ export function MissionResults() {
   const answers = state?.answers ?? [];
 
   // Variables calculadas (ANTES de los useEffect)
+  // Cálculo exacto sin redondeo para evitar falsos positivos
+  const minimumCorrectAnswers = Math.ceil(totalNum * 0.8);
   const percentage = totalNum > 0 ? Math.round((scoreNum / totalNum) * 100) : 0;
-  const minimumScore = Math.ceil(totalNum * 0.8);
-  const isApproved = percentage >= 80;
+  const isApproved = scoreNum >= minimumCorrectAnswers;  // Comparación exacta, no redondeada
   const missionName = MISSION_NAMES[missionNum];
   const today = new Date().toLocaleDateString('es-ES', {
     day: '2-digit',
@@ -82,20 +84,24 @@ export function MissionResults() {
   }, []);
 
   // Registrar la misión completada en el backend
-  const registerMissionCompletion = async () => {
-    if (!userData || isRegistering || isRegistered) return;
+  const registerMissionCompletion = async (forceRetry: boolean = false) => {
+    if (!userData) {
+      console.warn('⚠️ userData no está disponible, esperando...');
+      return;
+    }
+    if ((isRegistered || isRegistering) && !forceRetry) return;
 
-    // Idempotency guard: check localStorage to avoid duplicate sends on reload
-    const registroKey = `registro_sent_${userData.dni}_${missionNum}`;
+    const sessionIdFromState = state?.sessionId || 'default';
+    const registroKey = `registro_sent_${userData.dni}_${missionNum}_${sessionIdFromState}`;
+    
     try {
       const stored = localStorage.getItem(registroKey);
-      if (stored) {
-        // Already sent previously — mark as registered and skip
+      if (stored && !forceRetry) {
+        console.log(`✅ Sesión ${sessionIdFromState} ya registrada (reload protection)`);
         setIsRegistered(true);
         return;
       }
     } catch (err) {
-      // ignore localStorage errors and continue
       console.warn('localStorage check failed:', err);
     }
 
@@ -117,29 +123,36 @@ export function MissionResults() {
         answers: answers
       };
 
-      console.log('Enviando registro de misión:', payload);
+      console.log(`📤 Intento #${registrationAttempts + 1} [sesión: ${sessionIdFromState}]:`, payload);
 
       const response = await apiClient.post('/registros', payload);
 
       if (response.data.success) {
-        console.log('Misión registrada exitosamente:', response.data.registro);
+        console.log('✅ Misión registrada:', response.data.registro);
         setIsRegistered(true);
-        // mark in localStorage to prevent duplicate submissions on reload
+        setRegistrationAttempts(0);
+        
         try {
-          const payloadToStore = {
+          localStorage.setItem(registroKey, JSON.stringify({
             id: response.data.registro?.id ?? true,
             ts: Date.now()
-          };
-          localStorage.setItem(registroKey, JSON.stringify(payloadToStore));
+          }));
         } catch (err) {
           console.warn('localStorage write failed:', err);
         }
+      } else {
+        throw new Error('success = false');
       }
     } catch (error: any) {
-      console.error('Error registrando misión:', error);
-      const errorMessage = error.response?.data?.message || 'Error al registrar la misión';
+      console.error(`❌ Error intento #${registrationAttempts + 1}:`, error);
+      const errorMessage = error.response?.data?.message || error.message || 'Error al registrar';
       setRegistrationError(errorMessage);
-      console.error('Detalles del error:', errorMessage);
+      
+      if (registrationAttempts < 2) {
+        console.log(`🔄 Reintentando en 3s (intento ${registrationAttempts + 2}/3)...`);
+        setRegistrationAttempts(prev => prev + 1);
+        setTimeout(() => registerMissionCompletion(true), 3000);
+      }
     } finally {
       setIsRegistering(false);
     }
@@ -147,10 +160,10 @@ export function MissionResults() {
 
   // Llamar a registrar misión (aprobado o no)
   useEffect(() => {
-    if (userData && !isRegistering && !isRegistered) {
+    if (userData && !isRegistered && registrationAttempts === 0 && !isRegistering) {
       registerMissionCompletion();
     }
-  }, [userData]);
+  }, [userData, missionNum]);
 
   // Generar certificado automáticamente cuando se aprueba
   useEffect(() => {
@@ -286,7 +299,22 @@ export function MissionResults() {
                 <button className="pokemon-btn certificate" onClick={handleDownloadCertificate}>
                   CERTIFICADO
                 </button>
+                {!isRegistered && registrationError && (
+                  <button 
+                    className="pokemon-btn manual-register" 
+                    onClick={() => registerMissionCompletion(true)}
+                    disabled={isRegistering}
+                  >
+                    {isRegistering ? 'Registrando...' : 'Registrar Manualmente'}
+                  </button>
+                )}
               </div>
+              {isRegistered && (
+                <p className="registration-success">✅ Misión registrada correctamente</p>
+              )}
+              {registrationError && !isRegistered && (
+                <p className="registration-error">⚠️ {registrationError}</p>
+              )}
             </div>
           </div>
 
@@ -340,12 +368,34 @@ export function MissionResults() {
               </div>
 
               <p className="failed-minimum">
-                Puntaje minimo para aprobar: {minimumScore} / {totalNum} (80%)
+                Puntaje minimo para aprobar: {minimumCorrectAnswers} / {totalNum} (80%)
               </p>
 
               <button className="failed-retry-btn" onClick={handleBackHome}>
                 INTENTAR DE NUEVO
               </button>
+
+              {!isRegistered && registrationError && (
+                <button 
+                  className="failed-retry-btn manual-register" 
+                  onClick={() => registerMissionCompletion(true)}
+                  disabled={isRegistering}
+                  style={{ marginTop: '10px', backgroundColor: '#FF6B6B' }}
+                >
+                  {isRegistering ? 'Registrando...' : 'Registrar Manualmente'}
+                </button>
+              )}
+
+              {isRegistered && (
+                <p className="registration-success" style={{ marginTop: '10px' }}>
+                  ✅ Intento registrado correctamente
+                </p>
+              )}
+              {registrationError && !isRegistered && (
+                <p className="registration-error" style={{ marginTop: '10px', color: '#FF6B6B' }}>
+                  ⚠️ {registrationError}
+                </p>
+              )}
             </div>
           </article>
         </div>

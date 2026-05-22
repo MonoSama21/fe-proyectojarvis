@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../../styles/MissionQuiz.css';
 
@@ -345,6 +345,9 @@ export function MissionQuiz() {
   const [answered, setAnswered] = useState(false);
   const [score, setScore] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
+  
+  // Generar sessionId único para este intento (permite N intentos, evita duplicado en reload)
+  const sessionId = useMemo(() => Math.random().toString(36).substring(2, 11), []);
 
   const currentQuestion = questions[currentQuestionIndex];
   const isLastQuestion = currentQuestionIndex === questions.length - 1;
@@ -388,7 +391,8 @@ export function MissionQuiz() {
         state: { 
           score, 
           total: questions.length,
-          answers: answers
+          answers: answers,
+          sessionId: sessionId
         }
       });
     } else {
