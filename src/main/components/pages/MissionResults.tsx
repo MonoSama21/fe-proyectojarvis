@@ -321,7 +321,7 @@ export function MissionResults() {
           <div className="results-right-section">
             {pdfDataUrl ? (
               <div className="pdf-preview-container">
-                <h3 className="pdf-preview-title">CERTIFICADO DE CULIMNACION</h3>
+                <h3 className="pdf-preview-title">CERTIFICADO DE CULMINACIÓN</h3>
                 <iframe
                   src={pdfDataUrl}
                   className="pdf-iframe"
