@@ -3,10 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import GameStart from './components/pages/GameStart'
-import MissionSelection from './components/pages/MissionSelection'
-import MissionQuiz from './components/pages/MissionQuiz'
-import MissionResults from './components/pages/MissionResults'
 import Login from './components/pages/Login'
 import Home from './components/pages/Home'
 import NotFound from './components/pages/NotFound'
@@ -16,11 +12,9 @@ import Usuarios from './components/pages/Usuarios'
 import Personal from './components/pages/Personal'
 import Asistencia from './components/pages/Asistencia'
 import ReporteAsistencia from './components/pages/ReporteAsistencia'
-import Cargos from './components/pages/DatosMaestros/Cargos'
-import Distritos from './components/pages/DatosMaestros/Distritos'
-import InstitucionesEducativas from './components/pages/DatosMaestros/InstitucionesEducativas'
 import SistemaControl from './components/pages/SistemaControl'
-import Registros from './components/pages/Registros'
+import RegistrosSstmon from './components/pages/SstmonRegistros'
+import RegistrosEcoreto from './components/pages/EcoretoRegistros'
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem('authToken'))
@@ -43,30 +37,6 @@ function App() {
           {/* Ruta de Landing Page - SSTMON Game */}
           <Route 
             path="/" 
-            element={<GameStart />} 
-          />
-
-          {/* Ruta de Selección de Misiones */}
-          <Route 
-            path="/mission-selection" 
-            element={<MissionSelection />} 
-          />
-
-          {/* Ruta de Quiz de Misión */}
-          <Route 
-            path="/mission-quiz/:missionId" 
-            element={<MissionQuiz />} 
-          />
-
-          {/* Ruta de Resultados de Misión */}
-          <Route 
-            path="/mission-results/:missionId" 
-            element={<MissionResults />} 
-          />
-
-          {/* Ruta de Login para Administrador */}
-          <Route 
-            path="/login" 
             element={<Login onLoginSuccess={handleLoginSuccess} />} 
           />
 
@@ -135,40 +105,24 @@ function App() {
           />
 
           <Route 
-            path="/dashboard/registros" 
+            path="/dashboard/sstmon-registros" 
             element={
               <ProtectedRoute>
-                <Registros />
+                <RegistrosSstmon />
               </ProtectedRoute>
             } 
           />
 
           <Route 
-            path="/dashboard/datos-maestros/cargos" 
+            path="/dashboard/ecoreto-registros" 
             element={
               <ProtectedRoute>
-                <Cargos />
+                <RegistrosEcoreto />
               </ProtectedRoute>
             } 
           />
 
-          <Route 
-            path="/dashboard/datos-maestros/distritos" 
-            element={
-              <ProtectedRoute>
-                <Distritos />
-              </ProtectedRoute>
-            } 
-          />
 
-          <Route 
-            path="/dashboard/datos-maestros/instituciones" 
-            element={
-              <ProtectedRoute>
-                <InstitucionesEducativas />
-              </ProtectedRoute>
-            } 
-          />
           
           {/* Ruta 404 - Debe estar al final */}
           <Route path="*" element={<NotFound />} />

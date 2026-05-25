@@ -29,7 +29,7 @@ interface Registro {
   answers?: Answer[];
 }
 
-const RegistrosPage = () => {
+const RegistrosSstmonPage = () => {
   const [registros, setRegistros] = useState<Registro[]>([]);
   const [loading, setLoading] = useState(true);
   const [paginaActual, setPaginaActual] = useState(1);
@@ -167,7 +167,7 @@ const RegistrosPage = () => {
             {/* HEADER + BOTÓN */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
               <h1 style={{ fontSize: "24px", fontWeight: "bold" }}>
-                REGISTRO DE MISIONES
+                REGISTRO - SSTMON
               </h1>
 
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
@@ -639,4 +639,4 @@ const RegistrosPage = () => {
   );
 };
 
-export default RegistrosPage;
+export default RegistrosSstmonPage;
