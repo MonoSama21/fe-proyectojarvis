@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import * as XLSX from "xlsx";
 import Sidebar from "../sections/Sidebar";
 import Header from "../sections/Header";
-import apiClient from "../../services/apiClient";
+import apiClient from "../../services/apiClientEcoreto";
 import '../../styles/RegistrosLayout.css';
 
 interface Answer {
