@@ -9,10 +9,6 @@ import NotFound from './components/pages/NotFound'
 import ProtectedRoute from './components/auth/ProtectedRoute'
 import Configuracion from './components/pages/Configuracion'
 import Usuarios from './components/pages/Usuarios'
-import Personal from './components/pages/Personal'
-import Asistencia from './components/pages/Asistencia'
-import ReporteAsistencia from './components/pages/ReporteAsistencia'
-import SistemaControl from './components/pages/SistemaControl'
 import RegistrosSstmon from './components/pages/SstmonRegistros'
 import RegistrosEcoreto from './components/pages/EcoretoRegistros'
 
@@ -68,41 +64,6 @@ function App() {
             } 
           />
 
-          <Route 
-            path="/dashboard/personal" 
-            element={
-              <ProtectedRoute>
-                <Personal />
-              </ProtectedRoute>
-            } 
-          />
-
-          <Route 
-            path="/dashboard/asistencia" 
-            element={
-              <ProtectedRoute>
-                <Asistencia />
-              </ProtectedRoute>
-            } 
-          />
-
-          <Route 
-            path="/dashboard/reporte-asistencia" 
-            element={
-              <ProtectedRoute>
-                <ReporteAsistencia />
-              </ProtectedRoute>
-            } 
-          />
-
-          <Route 
-            path="/dashboard/sistema-control" 
-            element={
-              <ProtectedRoute>
-                <SistemaControl />
-              </ProtectedRoute>
-            } 
-          />
 
           <Route 
             path="/dashboard/sstmon-registros" 
