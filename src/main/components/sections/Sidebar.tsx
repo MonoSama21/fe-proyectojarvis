@@ -31,7 +31,7 @@ const Sidebar = () => {
     const handleLogout = () => {
         localStorage.removeItem('authToken');
         localStorage.removeItem('userEmail');
-        navigate('/login');
+        navigate('/');
     };
 
     const optionsSidebar: SidebarOption[] = [
