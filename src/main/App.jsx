@@ -75,7 +75,7 @@ function App() {
           />
 
           <Route 
-            path="/dashboard/ecoreto-registros" 
+            path="/dashboard/springpeligros-registros" 
             element={
               <ProtectedRoute>
                 <RegistrosEcoreto />

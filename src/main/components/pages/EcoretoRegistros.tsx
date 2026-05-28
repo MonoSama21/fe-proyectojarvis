@@ -90,7 +90,6 @@ const RegistrosEcoretoPage = () => {
       Nombre: registro.nombreCompleto,
       DNI: registro.dni,
       Cargo: registro.cargo,
-      Mision: registro.missionName,
       Puntaje: `${registro.score}/${registro.total}`,
       Porcentaje: `${registro.percentage}%`,
       Resultado: registro.approved ? "Aprobado" : "Desaprobado",
@@ -261,12 +260,10 @@ const RegistrosEcoretoPage = () => {
                         <th>Nombre</th>
                         <th>DNI</th>
                         <th>Cargo</th>
-                        <th>Misión</th>
                         <th>Puntaje</th>
                         <th>%</th>
                         <th>Resultado</th>
                         <th>Fecha</th>
-                        <th>Detalle</th>
                       </tr>
                     </thead>
 
@@ -277,7 +274,6 @@ const RegistrosEcoretoPage = () => {
                           <td>{r.nombreCompleto}</td>
                           <td>{r.dni}</td>
                           <td>{r.cargo}</td>
-                          <td>{r.missionName}</td>
                           <td>{r.score}/{r.total}</td>
                           <td>{r.percentage}%</td>
                           <td>
@@ -286,44 +282,7 @@ const RegistrosEcoretoPage = () => {
                             </span>
                           </td>
                           <td>{formatearFecha(r.completedAt)}</td>
-                          <td>
-                            <button
-                              onClick={() => openDetailModal(r)}
-                              aria-label="Ver detalle"
-                              title="Ver detalle"
-                              style={{
-                                padding: "6px 10px",
-                                background: "#3b82f6",
-                                color: "white",
-                                border: "none",
-                                borderRadius: "6px",
-                                cursor: "pointer",
-                                fontSize: "12px",
-                                fontWeight: "500",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                lineHeight: 0
-                              }}
-                            >
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                                focusable="false"
-                              >
-                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                                <circle cx="12" cy="12" r="3" />
-                              </svg>
-                            </button>
-                          </td>
+                      
                         </tr>
                       ))}
                     </tbody>
