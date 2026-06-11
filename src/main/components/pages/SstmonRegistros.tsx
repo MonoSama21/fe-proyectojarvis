@@ -4,6 +4,8 @@ import Sidebar from "../sections/Sidebar";
 import Header from "../sections/Header";
 import apiClient from "../../services/apiClient";
 import '../../styles/RegistrosLayout.css';
+import { CertificatePreview } from "../utils/certificate/CertificatePreview";
+import { CertificateData } from "../utils/certificate/types";
 
 interface Answer {
   questionId: number;
@@ -20,6 +22,7 @@ interface Registro {
   nombreCompleto: string;
   dni: string;
   cargo: string;
+  area?: string;
   missionName: string;
   score: number;
   total: number;
@@ -37,10 +40,13 @@ const RegistrosSstmonPage = () => {
   const [showModal, setShowModal] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState<Answer[]>([]);
   const [selectedRegistro, setSelectedRegistro] = useState<Registro | null>(null);
+  const [showCertificateModal, setShowCertificateModal] = useState(false);
+  const [certificateData, setCertificateData] = useState<CertificateData | null>(null);
 
   // 🔍 filtros
   const [buscar, setBuscar] = useState("");
   const [filtro, setFiltro] = useState("todos");
+  const [filtroArea, setFiltroArea] = useState("todos");
 
   useEffect(() => {
     obtenerRegistros();
@@ -90,6 +96,7 @@ const RegistrosSstmonPage = () => {
       Nombre: registro.nombreCompleto,
       DNI: registro.dni,
       Cargo: registro.cargo,
+      Area: registro.area,
       Mision: registro.missionName,
       Puntaje: `${registro.score}/${registro.total}`,
       Porcentaje: `${registro.percentage}%`,
@@ -116,14 +123,18 @@ const RegistrosSstmonPage = () => {
       (filtro === "aprobados" && r.approved) ||
       (filtro === "desaprobados" && !r.approved);
 
-    return coincideBusqueda && coincideFiltro;
+    const coincideArea =
+      filtroArea === "todos" ||
+      (r.area && r.area.toLowerCase() === filtroArea.toLowerCase());
+
+    return coincideBusqueda && coincideFiltro && coincideArea;
   });
 
   const totalPaginas = Math.max(1, Math.ceil(registrosFiltrados.length / registrosPorPagina));
 
   useEffect(() => {
     setPaginaActual(1);
-  }, [buscar, filtro, registrosPorPagina]);
+  }, [buscar, filtro, filtroArea, registrosPorPagina]);
 
   useEffect(() => {
     if (paginaActual > totalPaginas) {
@@ -150,6 +161,30 @@ const RegistrosSstmonPage = () => {
     setShowModal(false);
     setSelectedAnswers([]);
     setSelectedRegistro(null);
+  };
+
+  const openCertificateModal = (registro: Registro) => {
+    const certData: CertificateData = {
+      nombreCompleto: registro.nombreCompleto,
+      dni: registro.dni,
+      cargo: registro.cargo,
+      area: registro.area || "N/A",
+      missionId: registro.id,
+      missionName: registro.missionName,
+      score: registro.score,
+      total: registro.total,
+      percentage: registro.percentage,
+      approved: registro.approved,
+      pokeball: "https://res.cloudinary.com/dvrsdqsl1/image/upload/v1777963768/pokeball_w4kzn0.png",
+      date: registro.completedAt
+    };
+    setCertificateData(certData);
+    setShowCertificateModal(true);
+  };
+
+  const closeCertificateModal = () => {
+    setShowCertificateModal(false);
+    setCertificateData(null);
   };
 
   return (
@@ -208,7 +243,7 @@ const RegistrosSstmonPage = () => {
 
             {/* FILTROS */}
             <div className="card" style={{ padding: "16px", marginBottom: "16px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: "10px" }}>
 
                 {/* BUSCADOR */}
                 <input
@@ -224,7 +259,7 @@ const RegistrosSstmonPage = () => {
                   }}
                 />
 
-                {/* SELECT FILTRO */}
+                {/* SELECT FILTRO RESULTADO */}
                 <select
                   value={filtro}
                   onChange={(e) => setFiltro(e.target.value)}
@@ -235,9 +270,36 @@ const RegistrosSstmonPage = () => {
                     fontSize: "14px"
                   }}
                 >
-                  <option value="todos">Todos</option>
+                  <option value="todos">Resultado: Todos</option>
                   <option value="aprobados">Aprobados</option>
                   <option value="desaprobados">Desaprobados</option>
+                </select>
+
+                {/* SELECT FILTRO ÁREA */}
+                <select
+                  value={filtroArea}
+                  onChange={(e) => setFiltroArea(e.target.value)}
+                  style={{
+                    padding: "10px",
+                    borderRadius: "8px",
+                    border: "1px solid #d1d5db",
+                    fontSize: "14px"
+                  }}
+                >
+                  <option value="todos">Área: Todas</option>
+                  <option value="FLM Entel">FLM Entel</option>
+                  <option value="FLM IPT">FLM IPT</option>
+                  <option value="Proyecto Orygen">Proyecto Orygen</option>
+                  <option value="Proyecto San Fernando">Proyecto San Fernando</option>
+                  <option value="Proyecto Chinalco">Proyecto Chinalco</option>
+                  <option value="Proyecto Hispasat">Proyecto Hispasat</option>
+                  <option value="Proyecto Radares">Proyecto Radares</option>
+                  <option value="ICATEC">ICATEC</option>
+                  <option value="Proyecto Claro">Proyecto Claro</option>
+                  <option value="Proyecto WOW">Proyecto WOW</option>
+                  <option value="Consorcio Antanka">Consorcio Antanka</option>
+                  <option value="Proyecto de Matenimiento Aeropuerto">Proyecto de Matenimiento Aeropuerto</option>
+                  <option value="Proyecto L2ML">Proyecto L2ML</option>
                 </select>
               </div>
             </div>
@@ -261,6 +323,7 @@ const RegistrosSstmonPage = () => {
                         <th>Nombre</th>
                         <th>DNI</th>
                         <th>Cargo</th>
+                        <th>Área</th>
                         <th>Misión</th>
                         <th>Puntaje</th>
                         <th>%</th>
@@ -277,6 +340,7 @@ const RegistrosSstmonPage = () => {
                           <td>{r.nombreCompleto}</td>
                           <td>{r.dni}</td>
                           <td>{r.cargo}</td>
+                          <td>{r.area || "N/A"}</td>
                           <td>{r.missionName}</td>
                           <td>{r.score}/{r.total}</td>
                           <td>{r.percentage}%</td>
@@ -287,42 +351,86 @@ const RegistrosSstmonPage = () => {
                           </td>
                           <td>{formatearFecha(r.completedAt)}</td>
                           <td>
-                            <button
-                              onClick={() => openDetailModal(r)}
-                              aria-label="Ver detalle"
-                              title="Ver detalle"
-                              style={{
-                                padding: "6px 10px",
-                                background: "#3b82f6",
-                                color: "white",
-                                border: "none",
-                                borderRadius: "6px",
-                                cursor: "pointer",
-                                fontSize: "12px",
-                                fontWeight: "500",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                lineHeight: 0
-                              }}
-                            >
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                                focusable="false"
+                            <div style={{
+                              display: "flex",
+                              gap: "8px",
+                              alignItems: "center"
+                            }}>
+                              <button
+                                onClick={() => openDetailModal(r)}
+                                aria-label="Ver detalle"
+                                title="Ver detalle"
+                                style={{
+                                  padding: "6px 10px",
+                                  background: "#3b82f6",
+                                  color: "white",
+                                  border: "none",
+                                  borderRadius: "6px",
+                                  cursor: "pointer",
+                                  fontSize: "12px",
+                                  fontWeight: "500",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  lineHeight: 0
+                                }}
                               >
-                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                                <circle cx="12" cy="12" r="3" />
-                              </svg>
-                            </button>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true"
+                                  focusable="false"
+                                >
+                                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                                  <circle cx="12" cy="12" r="3" />
+                                </svg>
+                              </button>
+
+                              {r.approved && (
+                                <button
+                                  onClick={() => openCertificateModal(r)}
+                                  aria-label="Ver certificado"
+                                  title="Ver certificado"
+                                  style={{
+                                    padding: "6px 10px",
+                                    background: "#10b981",
+                                    color: "white",
+                                    border: "none",
+                                    borderRadius: "6px",
+                                    cursor: "pointer",
+                                    fontSize: "12px",
+                                    fontWeight: "500",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    lineHeight: 0
+                                  }}
+                                >
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-3 7h3m-3 4h3" />
+                                  </svg>
+                                </button>
+                              )}
+                            </div>
                           </td>
                         </tr>
                       ))}
@@ -618,6 +726,89 @@ const RegistrosSstmonPage = () => {
               }}>
                 <button
                   onClick={closeDetailModal}
+                  style={{
+                    padding: "10px 20px",
+                    background: "#6b7280",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                    fontWeight: "600"
+                  }}
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL DE CERTIFICADO */}
+        {showCertificateModal && certificateData && (
+          <div style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 1001
+          }}>
+            <div style={{
+              background: "white",
+              borderRadius: "12px",
+              maxWidth: "1000px",
+              width: "95%",
+              maxHeight: "90vh",
+              overflow: "auto",
+              padding: "24px"
+            }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "20px",
+                borderBottom: "2px solid #e5e7eb",
+                paddingBottom: "12px"
+              }}>
+                <h2 style={{ fontSize: "20px", fontWeight: "bold" }}>
+                  CERTIFICADO - {certificateData.nombreCompleto}
+                </h2>
+                <button
+                  onClick={closeCertificateModal}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    fontSize: "24px",
+                    cursor: "pointer",
+                    color: "#6b7280"
+                  }}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div style={{ marginBottom: "20px" }}>
+                <CertificatePreview 
+                  data={certificateData}
+                  onDownload={() => {
+                    console.log('Certificado descargado');
+                  }}
+                />
+              </div>
+
+              <div style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: "12px",
+                paddingTop: "20px",
+                borderTop: "1px solid #e5e7eb"
+              }}>
+                <button
+                  onClick={closeCertificateModal}
                   style={{
                     padding: "10px 20px",
                     background: "#6b7280",
