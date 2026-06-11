@@ -41,7 +41,7 @@ const SIGNATURE_BY_AREA: Record<string, SignatureByArea> = {
     responsable: 'Nelly Morales'
   },
   icatec: {
-    signaturePath: '/assets/FIRMAISABELPOLO.png',
+    signaturePath: '/assets/FIRMAISABELPOLO.jpg',
     responsable: 'Isabel Polo y La Borda Reategui'
   },
   'proyecto claro': {
