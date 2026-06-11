@@ -40,7 +40,7 @@ const SIGNATURE_BY_AREA: Record<string, SignatureByArea> = {
     signaturePath: '/assets/FIRMANELLYMORALES.jpg',
     responsable: 'Nelly Morales'
   },
-  icatec: {
+  'icatec': {
     signaturePath: '/assets/FIRMAISABELPOLO.jpg',
     responsable: 'Isabel Polo y La Borda Reategui'
   },
