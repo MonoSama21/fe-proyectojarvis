@@ -196,7 +196,7 @@ const RegistrosEcoretoPage = () => {
             {/* HEADER + BOTÓN */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
               <h1 style={{ fontSize: "24px", fontWeight: "bold" }}>
-                REGISTRO - SSTMON
+                REGISTRO - SPRINGPELIGROS
               </h1>
 
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
