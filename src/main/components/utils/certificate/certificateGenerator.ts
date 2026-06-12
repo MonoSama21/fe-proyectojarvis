@@ -6,6 +6,89 @@
 import jsPDF from 'jspdf';
 import { CertificateData, CertificateConfig, DEFAULT_CERTIFICATE_CONFIG } from './types';
 
+interface SignatureByArea {
+  signaturePath: string;
+  responsable: string;
+}
+
+const SIGNATURE_BY_AREA: Record<string, SignatureByArea> = {
+  'flm entel': {
+    signaturePath: '/assets/FIRMACRISTIAN.jpg',
+    responsable: 'Cristian Pantoja'
+  },
+  'flm ipt': {
+    signaturePath: '/assets/FIRMAANAPUENTE.jpg',
+    responsable: 'Ana Puente'
+  },
+  'proyecto orygen': {
+    signaturePath: '/assets/FIRMANELLYMORALES.jpg',
+    responsable: 'Nelly Morales'
+  },
+  'proyecto san fernando': {
+    signaturePath: '/assets/FIRMANELLYMORALES.jpg',
+    responsable: 'Nelly Morales'
+  },
+  'proyecto chinalco': {
+    signaturePath: '/assets/FIRMANELLYMORALES.jpg',
+    responsable: 'Nelly Morales'
+  },
+  'proyecto hispasat': {
+    signaturePath: '/assets/FIRMANELLYMORALES.jpg',
+    responsable: 'Nelly Morales'
+  },
+  'proyecto radares': {
+    signaturePath: '/assets/FIRMANELLYMORALES.jpg',
+    responsable: 'Nelly Morales'
+  },
+  'icatec': {
+    signaturePath: '/assets/FIRMAISABELPOLO.jpg',
+    responsable: 'Isabel Polo y La Borda Reategui'
+  },
+  'proyecto claro': {
+    signaturePath: '/assets/FIRMASAMANTHAGUEVARA.jpg',
+    responsable: 'Samantha Guevara Valencia'
+  },
+  'proyecto wow': {
+    signaturePath: '/assets/FIRMASAMANTHAGUEVARA.jpg',
+    responsable: 'Samantha Guevara Valencia'
+  },
+  'consorcio antanka': {
+    signaturePath: '/assets/FIRMAARMANDOOLAYA.jpg',
+    responsable: 'Armando Olaya'
+  },
+  'proyecto de mantenimiento aeropuerto': {
+    signaturePath: '/assets/FIRMAJAIROVALER.jpg',
+    responsable: 'Jairo Valer'
+  },
+  // Compatibilidad con opcion escrita con error tipografico en formulario.
+  'proyecto de matenimiento aeropuerto': {
+    signaturePath: '/assets/FIRMAJAIROVALER.jpg',
+    responsable: 'Jairo Valer'
+  },
+  'proyecto l2ml': {
+    signaturePath: '/assets/FIRMADIEGOOLIAS.jpg',
+    responsable: 'Diego Olivas'
+  }
+};
+
+const normalizeAreaKey = (value: string): string => {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+};
+
+const getSignatureByArea = (area: string): SignatureByArea => {
+  const key = normalizeAreaKey(area || '');
+  return (
+    SIGNATURE_BY_AREA[key] || {
+      signaturePath: '/assets/FIRMACRISTIAN.jpg',
+      responsable: 'Cristian Pantoja'
+    }
+  );
+};
+
 /**
  * Carga una imagen desde una URL
  */
@@ -182,7 +265,7 @@ export const generateCertificatePDF = async (
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(20);
   pdf.setTextColor(100, 100, 100);
-  pdf.text('CERTIFICADO DE CAPACITACIÓN', pageWidth / 2, yPos, { align: 'center' });
+  pdf.text('CERTIFICADO DE PARTICIPACIÓN EN TALLER', pageWidth / 2, yPos, { align: 'center' });
 
   // DNI
   yPos += 9;
@@ -234,7 +317,8 @@ export const generateCertificatePDF = async (
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(13);
   pdf.setTextColor(51, 51, 51);
-  pdf.text('Por haber aprobado la capacitación virtual IPERC - Identificación de Peligros y Evaluación de Riesgos', pageWidth / 2, yPos, { align: 'center' });
+  pdf.text('Por haber aprobado la capacitación de IPERC - Identificación de Peligros,', pageWidth / 2, yPos, { align: 'center' });
+  pdf.text(' Evaluación de Riesgos y Medidas de Control.', pageWidth / 2, yPos +7 , { align: 'center' });
 
   // ===============================
   // CAJA CON INFORMACIÓN DE LA MISIÓN
@@ -330,14 +414,16 @@ export const generateCertificatePDF = async (
   // ===============================
   yPos = pageHeight - 25;
 
+  const signatureConfig = getSignatureByArea(data.area);
 
   let firmaBase64: string | null = null;
 
   try {
-    // Firma personalizada - CARGAR UNA SOLA VEZ para usar en footer
-    if ((config as any).firmacustom) {
+    // Firma por area (fallback a config.firmacustom y luego default).
+    const signaturePath = signatureConfig.signaturePath || (config as any).firmacustom;
+    if (signaturePath) {
       try {
-        const firmaImg = await loadImage((config as any).firmacustom);
+        const firmaImg = await loadImage(signaturePath);
         firmaBase64 = imageToBase64(firmaImg);
       } catch (err) {
         console.warn('No se pudo cargar firmacustom:', err);
@@ -369,7 +455,7 @@ export const generateCertificatePDF = async (
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(10);
   pdf.setTextColor(51, 51, 51);
-  pdf.text('Área de SST - Cristian Pantoja', pageWidth / 2, yPos, { align: 'center' });
+  pdf.text(`Área de SST - ${signatureConfig.responsable}`, pageWidth / 2, yPos, { align: 'center' });
 
   // Sello/Círculo o logo personalizado en la derecha
   yPos = pageHeight - 35;
@@ -417,10 +503,10 @@ export const generateCertificatePDF = async (
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(7);
   pdf.setTextColor(102, 102, 102);
-  pdf.text(`Fecha: ${dateStr}`, margin, yPos);
+  //pdf.text(`Fecha: ${dateStr}`, margin, yPos);
 
-  const code = `IPERC-${dateStr.replace(/\//g, '')}-${data.dni}`;
-  pdf.text(`Código: ${code}`, margin, yPos + 5);
+  //const code = `IPERC-${dateStr.replace(/\//g, '')}-${data.dni}`;
+  //pdf.text(`Código: ${code}`, margin, yPos + 5);
 
   // ===============================
   // RETORNO

@@ -4,6 +4,8 @@ import Sidebar from "../sections/Sidebar";
 import Header from "../sections/Header";
 import apiClient from "../../services/apiClientEcoreto";
 import '../../styles/RegistrosLayout.css';
+import { CertificatePreview } from "../utils/certificateEcoreto/CertificatePreview";
+import { CertificateData } from "../utils/certificateEcoreto/types";
 
 interface Answer {
   questionId: number;
@@ -20,6 +22,7 @@ interface Registro {
   nombreCompleto: string;
   dni: string;
   cargo: string;
+  area: string;
   missionName: string;
   score: number;
   total: number;
@@ -37,6 +40,8 @@ const RegistrosEcoretoPage = () => {
   const [showModal, setShowModal] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState<Answer[]>([]);
   const [selectedRegistro, setSelectedRegistro] = useState<Registro | null>(null);
+  const [showCertificateModal, setShowCertificateModal] = useState(false);
+  const [certificateData, setCertificateData] = useState<CertificateData | null>(null);
 
   // 🔍 filtros
   const [buscar, setBuscar] = useState("");
@@ -90,6 +95,7 @@ const RegistrosEcoretoPage = () => {
       Nombre: registro.nombreCompleto,
       DNI: registro.dni,
       Cargo: registro.cargo,
+      Area: registro.area,
       Puntaje: `${registro.score}/${registro.total}`,
       Porcentaje: `${registro.percentage}%`,
       Resultado: registro.approved ? "Aprobado" : "Desaprobado",
@@ -150,6 +156,30 @@ const RegistrosEcoretoPage = () => {
     setSelectedAnswers([]);
     setSelectedRegistro(null);
   };
+
+  const openCertificateModal = (registro: Registro) => {
+    const certData: CertificateData = {
+      nombreCompleto: registro.nombreCompleto,
+      dni: registro.dni,
+      cargo: registro.cargo,
+      area: registro.area || "N/A",
+
+      score: registro.score,
+      total: registro.total,
+      percentage: registro.percentage,
+      date: registro.completedAt
+    };
+    setCertificateData(certData);
+    setShowCertificateModal(true);
+  };
+
+  const closeCertificateModal = () => {
+    setShowCertificateModal(false);
+    setCertificateData(null);
+  };
+
+
+
 
   return (
     <div className="layout">
@@ -260,10 +290,12 @@ const RegistrosEcoretoPage = () => {
                         <th>Nombre</th>
                         <th>DNI</th>
                         <th>Cargo</th>
+                        <th>Área</th>
                         <th>Puntaje</th>
                         <th>%</th>
                         <th>Resultado</th>
                         <th>Fecha</th>
+                        <th>Detalle</th>
                       </tr>
                     </thead>
 
@@ -274,6 +306,7 @@ const RegistrosEcoretoPage = () => {
                           <td>{r.nombreCompleto}</td>
                           <td>{r.dni}</td>
                           <td>{r.cargo}</td>
+                          <td>{r.area || "N/A"}</td>
                           <td>{r.score}/{r.total}</td>
                           <td>{r.percentage}%</td>
                           <td>
@@ -283,6 +316,53 @@ const RegistrosEcoretoPage = () => {
                           </td>
                           <td>{formatearFecha(r.completedAt)}</td>
                       
+                      <td>
+                            <div style={{
+                              display: "flex",
+                              gap: "8px",
+                              alignItems: "center"
+                            }}>
+                             
+
+                              {r.approved && (
+                                <button
+                                  onClick={() => openCertificateModal(r)}
+                                  aria-label="Ver certificado"
+                                  title="Ver certificado"
+                                  style={{
+                                    padding: "6px 10px",
+                                    background: "#10b981",
+                                    color: "white",
+                                    border: "none",
+                                    borderRadius: "6px",
+                                    cursor: "pointer",
+                                    fontSize: "12px",
+                                    fontWeight: "500",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    lineHeight: 0
+                                  }}
+                                >
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-3 7h3m-3 4h3" />
+                                  </svg>
+                                </button>
+                              )}
+                            </div>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -577,6 +657,89 @@ const RegistrosEcoretoPage = () => {
               }}>
                 <button
                   onClick={closeDetailModal}
+                  style={{
+                    padding: "10px 20px",
+                    background: "#6b7280",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                    fontWeight: "600"
+                  }}
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL DE CERTIFICADO */}
+        {showCertificateModal && certificateData && (
+          <div style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 1001
+          }}>
+            <div style={{
+              background: "white",
+              borderRadius: "12px",
+              maxWidth: "1000px",
+              width: "95%",
+              maxHeight: "90vh",
+              overflow: "auto",
+              padding: "24px"
+            }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "20px",
+                borderBottom: "2px solid #e5e7eb",
+                paddingBottom: "12px"
+              }}>
+                <h2 style={{ fontSize: "20px", fontWeight: "bold" }}>
+                  Certificado - {certificateData.nombreCompleto}
+                </h2>
+                <button
+                  onClick={closeCertificateModal}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    fontSize: "24px",
+                    cursor: "pointer",
+                    color: "#6b7280"
+                  }}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div style={{ marginBottom: "20px" }}>
+                <CertificatePreview 
+                  data={certificateData}
+                  onDownload={() => {
+                    console.log('Certificado descargado');
+                  }}
+                />
+              </div>
+
+              <div style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: "12px",
+                paddingTop: "20px",
+                borderTop: "1px solid #e5e7eb"
+              }}>
+                <button
+                  onClick={closeCertificateModal}
                   style={{
                     padding: "10px 20px",
                     background: "#6b7280",

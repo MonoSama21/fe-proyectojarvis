@@ -6,6 +6,7 @@ export interface CertificateData {
   nombreCompleto: string;
   dni: string;
   cargo: string;
+  area: string;
   missionId: number;
   missionName: string;
   score: number;
