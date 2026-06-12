@@ -271,7 +271,7 @@ export const generateCertificatePDF = async (
   yPos += 60;
   pdf.setFontSize(11);
   pdf.setTextColor(100, 100, 100);
-  pdf.text('Este certificado se otroga a:', pageWidth / 2, yPos, { align: 'center' });
+  pdf.text('Este certificado se otorga a:', pageWidth / 2, yPos, { align: 'center' });
   
   // ===============================
   // NOMBRE DEL BENEFICIARIO
@@ -501,13 +501,13 @@ export const generateCertificatePDF = async (
     year: 'numeric'
   });
 
-  pdf.setFont('helvetica', 'normal');
-  pdf.setFontSize(7);
-  pdf.setTextColor(102, 102, 102);
-  pdf.text(`Fecha: ${dateStr}`, margin, yPos);
+  //pdf.setFont('helvetica', 'normal');
+  //pdf.setFontSize(7);
+  //pdf.setTextColor(102, 102, 102);
+  //pdf.text(`Fecha: ${dateStr}`, margin, yPos);
 
-  const code = `IPERC-${dateStr.replace(/\//g, '')}-${data.dni}`;
-  pdf.text(`Código: ${code}`, margin, yPos + 5);
+  //const code = `IPERC-${dateStr.replace(/\//g, '')}-${data.dni}`;
+  //pdf.text(`Código: ${code}`, margin, yPos + 5);
 
   // ===============================
   // RETORNO
