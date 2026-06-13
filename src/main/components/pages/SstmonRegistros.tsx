@@ -101,6 +101,23 @@ const RegistrosSstmonPage = () => {
       Puntaje: `${registro.score}/${registro.total}`,
       Porcentaje: `${registro.percentage}%`,
       Resultado: registro.approved ? "Aprobado" : "Desaprobado",
+      Pregunta_1: registro.answers?.[0]?.isCorrect ? "✓" : "✗",
+      Pregunta_2: registro.answers?.[1]?.isCorrect ? "✓" : "✗",
+      Pregunta_3: registro.answers?.[2]?.isCorrect ? "✓" : "✗",
+      Pregunta_4: registro.answers?.[3]?.isCorrect ? "✓" : "✗",
+      Pregunta_5: registro.answers?.[4]?.isCorrect ? "✓" : "✗",
+      Pregunta_6: registro.answers?.[5]?.isCorrect ? "✓" : "✗",
+      Pregunta_7: registro.answers?.[6]?.isCorrect ? "✓" : "✗",
+      Pregunta_8: registro.answers?.[7]?.isCorrect ? "✓" : "✗",
+      Pregunta_9: registro.answers?.[8]?.isCorrect ? "✓" : "✗",
+      Pregunta_10: registro.answers?.[9]?.isCorrect ? "✓" : "✗",
+      Pregunta_11: registro.answers?.[10]?.isCorrect ? "✓" : "✗",
+      Pregunta_12: registro.answers?.[11]?.isCorrect ? "✓" : "✗",
+      Pregunta_13: registro.answers?.[12]?.isCorrect ? "✓" : "✗",
+      Pregunta_14: registro.answers?.[13]?.isCorrect ? "✓" : "✗",
+      Pregunta_15: registro.answers?.[14]?.isCorrect ? "✓" : "✗",
+
+
       Fecha: formatearFecha(registro.completedAt),
     }));
 
