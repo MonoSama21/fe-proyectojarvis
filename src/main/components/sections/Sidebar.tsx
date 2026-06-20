@@ -46,7 +46,7 @@ const Sidebar = () => {
          },
         {
             to: "/dashboard/sstmon-registros",
-            label: "SSTMON - Registros",
+            label: "Carta",
             icon: (
                 <svg className="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
@@ -55,7 +55,52 @@ const Sidebar = () => {
         },
           {
             to: "/dashboard/springpeligros-registros",
-            label: "SPRINGPELIGROS - Registros",
+            label: "Punto de Venta",
+            icon: (
+                <svg className="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+            )
+        },
+        {
+            to: "/dashboard/springpeligros-registros",
+            label: "Pedidos",
+            icon: (
+                <svg className="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+            )
+        },
+           {
+            to: "/dashboard/springpeligros-registros",
+            label: "Caja",
+            icon: (
+                <svg className="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+            )
+        },
+        {
+            to: "/dashboard/springpeligros-registros",
+            label: "Inventario",
+            icon: (
+                <svg className="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+            )
+        },
+                {
+            to: "/dashboard/springpeligros-registros",
+            label: "Reportes",
+            icon: (
+                <svg className="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+            )
+        },
+                {
+            to: "/dashboard/springpeligros-registros",
+            label: "Administrar",
             icon: (
                 <svg className="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
@@ -82,18 +127,15 @@ const Sidebar = () => {
                     <img
                         id="logo-institucional"
                         data-testid="institutional-logo"
-                        src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778124328/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_6_e2s5ut.png"
+                        src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781902674/JUGUERIA_ROSITA_wok9ft.png"
                         alt="Logo"
                         className="sidebar-logo"
                     />
                 </div>
-                <h2 id="titulo-siaqr" data-testid="sidebar-title" className="sidebar-title">INDRA GROUP</h2>
-                <p data-testid="sidebar-subtitle" className="sidebar-subtitle">PERÚ</p>
             </div>
 
             {/* Navegación */}
             <nav className="sidebar-nav">
-                <p className="sidebar-nav-label">Menú Principal</p>
                 <ul className="sidebar-nav-list">
                     {opcionesVisibles.map((option, index) => {
                         const menuId = option.label.toLowerCase().replace(/\s+/g, '-');

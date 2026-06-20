@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import '../../styles/Login.css';
+import Footer from '../sections/Footer';
 
 interface LoginProps {
   onLoginSuccess: (token: string) => void;
@@ -52,20 +53,23 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
     <div
       className="login-container"
       style={{
-        backgroundImage: `url('https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778124654/WhatsApp_Image_2026-05-06_at_10.27.01_PM_bo49dr.jpg')`,
+        backgroundImage: `url('https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781903101/FONDO_GROCIO_bdpmwn.jpg')`,
+        backgroundPosition: '-800px center'
       }}
     >
+      <Footer />
       {/* Panel izquierdo desktop - información institucional */}
       <div className="login-left-panel">
         <div className="login-left-content">
           <img 
-            src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778124328/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_6_e2s5ut.png" 
+            src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781902674/JUGUERIA_ROSITA_wok9ft.png" 
             alt="Logo UGEL" 
             className="login-logo" 
           />
           <h1 className="login-title">
-            INDRA GROUP SST<br />PERÚ
+            SISTEMA DE CONTROL DE VENTAS Y INVENTARIO
           </h1>
+          {/*   
           <p className="login-subtitle">
             Sistema de Control de<br />Evualaciones SST
           </p>
@@ -75,6 +79,7 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
             </svg>
             <span className="login-security-text">Acceso seguro y controlado</span>
           </div>
+          */}
         </div>
       </div>
 
@@ -93,13 +98,13 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
           <div className="login-header">
             <div className="login-header-brand">
               <img 
-                src="https://res.cloudinary.com/dzhz9nzqu/image/upload/v1778124328/Copia_de_Copia_de_Minimalist_Neutral_Multi_Device_Computer_Mockup_Website_Launch_Instagram_Post_6_e2s5ut.png" 
+                src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781902674/JUGUERIA_ROSITA_wok9ft.png" 
                 alt="Logo" 
                 className="login-header-logo" 
               />
-              <span className="login-header-text">INDRA GROUP</span>
+              <span className="login-header-text">RESTAURANTE JUGUERÍA ROSITA</span>
             </div>
-            <h2 className="login-header-title">Bienvenido</h2>
+            <h2 className="login-header-title">BIENVENIDO</h2>
             <p className="login-header-subtitle">Ingresa tus credenciales para acceder al sistema</p>
           </div>
 
@@ -164,12 +169,7 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
             )}
           </form>
 
-          {/* Footer con crédito */}
-          <div className="login-footer">
-            <p className="login-footer-text">
-              Sistema Web elaborado por <span className="login-footer-bold">DEVQORA </span> - <span className="login-footer-bold">Yrvin Pachas</span>
-            </p>
-          </div>
+          
         </div>
       </div>
     </div>

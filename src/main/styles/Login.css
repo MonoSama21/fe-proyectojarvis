@@ -21,7 +21,7 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(147, 192, 10, 0.32);
 }
 
 @media (min-width: 768px) {
@@ -53,12 +53,24 @@
 }
 
 .login-title {
-  color: white;
-  font-weight: 800;
+  color: rgba(147, 192, 10, 1);
+  font-weight: 700;
   font-size: 2.25rem;
   line-height: 1.2;
   margin-bottom: 16px;
   filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+  
+    /* Contorno blanco */
+  filter:
+    drop-shadow(1px 0 white)
+    drop-shadow(-1px 0 white)
+    drop-shadow(0 1px white)
+    drop-shadow(0 -1px white)
+    drop-shadow(1px 1px white)
+    drop-shadow(-1px -1px white)
+    drop-shadow(1px -1px white)
+    drop-shadow(-1px 1px white);
+
 }
 
 .login-subtitle {
@@ -175,7 +187,7 @@
 }
 
 .login-header-text {
-  color: rgb(30, 58, 138);
+  color: rgba(147, 192, 10, 1);
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.05em;
@@ -183,10 +195,12 @@
 }
 
 .login-header-title {
-  font-size: 1.875rem;
+  font-size: 2.875rem;
   font-weight: 800;
-  color: rgb(30, 58, 138);
+  color: rgba(147, 192, 10, 1);
+  letter-spacing: 0.08em;
   margin-bottom: 8px;
+  font-family: 'Poppins', semibold;
 }
 
 .login-header-subtitle {
@@ -262,7 +276,7 @@
 .login-submit-btn {
   width: 100%;
   padding: 14px 16px;
-  background: rgb(30, 64, 175);
+  background: rgba(147, 192, 10, 1);
   color: white;
   font-weight: 700;
   border-radius: 0.75rem;

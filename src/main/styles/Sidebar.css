@@ -2,14 +2,19 @@
 
 .sidebar-desktop {
   display: none;
-  width: 256px;
+  width: 220px;
   min-height: 100vh;
   flex-direction: column;
   position: fixed;
   left: 0;
   top: 0;
   z-index: 40;
-  background: linear-gradient(to bottom, rgb(15, 23, 42), rgb(30, 58, 138));
+  background: rgba(147, 192, 10, 1);
+  background-image: url('../../../public/assets/slide.svg');
+  background-size: cover;
+  background-position: center 200px;
+  background-repeat: no-repeat;
+
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
@@ -23,21 +28,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-logo-wrapper {
-  background: white;
   border-radius: 2rem;
   padding: 4px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  margin-bottom: 16px;
 }
 
 .sidebar-logo {
-  width: 9.5rem;
-  height: 2rem;
+  width: 7.5rem;
+  height: 7.5rem;
   object-fit: contain;
 }
 
@@ -67,7 +68,7 @@
 }
 
 .sidebar-nav-label {
-  color: rgba(96, 165, 250, 0.6);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -98,7 +99,7 @@
   border-radius: 0.75rem;
   transition: all 0.2s;
   text-decoration: none;
-  color: rgba(191, 219, 254, 0.8);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.875rem;
   font-weight: 600;
   group-relative: relative;
@@ -110,8 +111,8 @@
 }
 
 .sidebar-nav-link.active {
-  background: white;
-  color: rgb(30, 58, 138);
+  background: rgba(125, 159, 21, 1);
+  color: rgb(255, 255, 255);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   font-weight: 700;
 }
@@ -135,7 +136,7 @@
   border-radius: 0.5rem;
   transition: all 0.2s;
   background: rgba(255, 255, 255, 0.1);
-  color: rgb(191, 219, 254);
+  color: rgb(254, 191, 191);
   stroke: currentColor;
   fill: none;
   stroke-width: 1.5;
