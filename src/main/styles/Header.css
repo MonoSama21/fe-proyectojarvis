@@ -7,8 +7,8 @@
 
 @media (min-width: 768px) {
   .header-dashboard {
-    left: 16rem; /* 256px */
-    width: calc(100% - 16rem); 
+    left: 220px;
+    width: calc(100% - 220px); 
   }
 }
 .header-left {
@@ -31,9 +31,9 @@
 }
 
 .header-title {
-  color: rgb(107, 114, 128);
-  font-size: 0.875rem;
-  font-weight: 500;
+  color: rgba(147, 192, 10, 1);
+  font-size: 1.075rem;
+  font-weight: 600;
 }
 
 .header-mobile-content {
@@ -130,8 +130,8 @@
   gap: 10px;
   padding: 6px 12px;
   border-radius: 0.75rem;
-  background: rgb(240, 249, 255);
-  border: 1px solid rgb(219, 234, 254);
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(255, 255, 255);
 }
 
 .header-user-avatar {

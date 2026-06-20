@@ -175,7 +175,7 @@ const Usuarios = () => {
             <Sidebar />
             <Header />
 
-            <main className="ml-0 md:ml-64 pt-16">
+            <main className="ml-0 md:ml-[220px] pt-16">
                 <div className="p-6">
 
                     {/* Encabezado */}

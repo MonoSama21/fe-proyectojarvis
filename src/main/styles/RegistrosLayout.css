@@ -23,7 +23,7 @@
 /* En desktop dejamos espacio para sidebar */
 @media (min-width: 768px) {
   .layout-content {
-    margin-left: 16rem; /* 256px */
+    margin-left: 220px;
   }
 }
 
@@ -40,8 +40,8 @@
 /* Ajuste en desktop para no invadir sidebar */
 @media (min-width: 768px) {
   .layout-header {
-    left: 16rem;
-    width: calc(100% - 16rem);
+    left: 220px;
+    width: calc(100% - 220px);
   }
 }
 

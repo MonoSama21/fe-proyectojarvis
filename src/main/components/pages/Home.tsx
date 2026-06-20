@@ -9,7 +9,7 @@ const Home = () => {
     return (
         <div className="layout">
             <Sidebar />
-            <Header />
+           
 
             {/* Contenido principal */}
             <div className="layout-content">
@@ -28,7 +28,7 @@ const Home = () => {
                                 BIENVENIDO {displayName.toUpperCase()} — INDRA GROUP
                             </h1>
                             <p className="text-blue-200 text-base md:text-lg font-medium" id="system-description">
-                                Controle las evaluaciones de seguridad y salud en el trabajo de manera eficiente y sencilla
+                                Controla tus ventas y inventario de tu negocio
                             </p>
                         </div>
 
@@ -37,9 +37,9 @@ const Home = () => {
                         <div className="p-6 md:p-8">
                             <div className="relative w-full rounded-xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 object-cover" style={{ height: '550px' }}>
                                 <img
-                                    src="https://gestion.pe/resizer/v2/4G54QN47EBC3PGDKX46TYONAQM.jpg?auth=1efbbba4eaee77821793af1defe174e7289f915d8495eac4db84ccc420050750&width=1200&height=675&quality=75&smart=true"
+                                    src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781903101/FONDO_GROCIO_bdpmwn.jpg"
                                     alt="Foto de la UGEL Chincha"
-                                    className="w-full h-full object-cover object-[center_90%]"
+                                    className="w-full h-full object-cover object-[center_50%]"
                                     
                                 />
                                 {/* Overlay con texto si no carga la imagen */}
