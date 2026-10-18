@@ -1,0 +1,76 @@
+/* CONTENEDOR GENERAL */
+.cajaContainer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+/* TARJETA */
+.cajaCard {
+    width: 220px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    overflow: hidden;
+}
+
+/* CABECERA */
+.estadoHeader {
+    margin: 12px;
+    border: 2px solid #ef4444;
+    color: #ef4444;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+/* CUERPO */
+.cajaBody {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px 16px;
+}
+
+/* ICONO */
+.cajaIcon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* ESTADO */
+.estado {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ef4444;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.estadoDot {
+    width: 14px;
+    height: 8px;
+    border-radius: 999px;
+    background: #ef4444;
+}
+
+/* BOTON */
+.btnAbrirCaja {
+    width: 100%;
+    border: none;
+    background: #8cb500;
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btnAbrirCaja:hover {
+    background: #7ca300;
+}

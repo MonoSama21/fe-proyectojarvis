@@ -17,7 +17,7 @@
 /* En desktop dejamos espacio para sidebar */
 @media (min-width: 768px) {
   .layout-content {
-    margin-left: 220px;
+    margin-left: var(--sidebar-width);
   }
 }
 
@@ -34,8 +34,9 @@
 /* Ajuste en desktop para no invadir sidebar */
 @media (min-width: 768px) {
   .layout-header {
-    left: 220px;
-    width: calc(100% - 220px);
+    left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    transition: left .25s ease, width .25s ease;
   }
 }
 

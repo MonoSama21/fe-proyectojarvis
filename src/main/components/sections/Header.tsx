@@ -14,7 +14,7 @@ const Header: React.FC = () => {
 
     return (
         <header
-            className="header-dashboard fixed top-0 h-16 bg-white border-b border-gray-100 shadow-sm z-30 flex items-center justify-between px-4 md:px-8"
+            className="header-dashboard fixed top-0 h-12 bg-white border-b border-gray-100 shadow-sm z-30 flex items-center justify-between px-4 md:px-8"
             id="header-dashboard"
         >
             {/* Desktop */}

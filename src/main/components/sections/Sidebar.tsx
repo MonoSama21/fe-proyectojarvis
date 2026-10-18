@@ -1,17 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
 import '../../styles/Sidebar.css';
 
-
-interface Configuracion {
-    id?: number;
-    nombre?: string;
-    logo_url?: string;
-    descripcion?: string;
-    direccion?: string; 
-    telefono?: string;
-}
 
 interface SidebarOption {
     to?: string;
@@ -21,10 +11,9 @@ interface SidebarOption {
 }
 
 const Sidebar = () => {
-    const [configuracion, setConfiguracion] = React.useState<Configuracion>({});
-    const [submenuAbierto, setSubmenuAbierto] = React.useState<string | null>(null);
-
-    const [collapsed, setCollapsed] = useState(false);
+    const [collapsed, setCollapsed] = useState(() => {
+        return localStorage.getItem('sidebarCollapsed') === 'true';
+    });
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -35,6 +24,11 @@ const Sidebar = () => {
         localStorage.removeItem('userEmail');
         navigate('/');
     };
+
+    useEffect(() => {
+        document.body.classList.toggle('sidebar-collapsed', collapsed);
+        localStorage.setItem('sidebarCollapsed', String(collapsed));
+    }, [collapsed]);
 
     const optionsSidebar: SidebarOption[] = [
         {
@@ -49,7 +43,7 @@ const Sidebar = () => {
              )
          },
         {
-            to: "/dashboard/sstmon-registros",
+            to: "/dashboard/carta",
             label: "Carta",
             icon: (
                  <img
@@ -142,10 +136,17 @@ const Sidebar = () => {
             {/* Header */}
             <div className="sidebar-header" data-testid="sidebar-header">
                 <button
-                className="sidebar-toggle"
-                onClick={() => setCollapsed(!collapsed)}
+                    type="button"
+                    className="sidebar-toggle"
+                    onClick={() => setCollapsed((value) => !value)}
+                    aria-label={collapsed ? 'Expandir sidebar' : 'Colapsar sidebar'}
+                    title={collapsed ? 'Expandir sidebar' : 'Colapsar sidebar'}
+                    aria-expanded={!collapsed}
                 >
-                <img src="../../assets/icon_sidebar/izquierda-flecha.svg" alt="" />
+                    <img
+                        src={collapsed ? "../../assets/icon_sidebar/derecha-flecha.svg" : "../../assets/icon_sidebar/izquierda-flecha.svg"}
+                        alt=""
+                    />
                 </button>
 
                 <div className="sidebar-logo-wrapper">
@@ -175,7 +176,7 @@ const Sidebar = () => {
                                     className={`sidebar-nav-link ${isActive ? 'active' : ''}`}
                                 >
                                     {option.icon}
-                                    <span>{option.label}</span>
+                                    <span className="sidebar-nav-text">{option.label}</span>
                                 </Link>
                             </li>
                         );

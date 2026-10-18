@@ -7,8 +7,9 @@
 
 @media (min-width: 768px) {
   .header-dashboard {
-    left: 220px;
-    width: calc(100% - 220px); 
+    left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width)); 
+    transition: left .25s ease, width .25s ease;
   }
 }
 .header-left {

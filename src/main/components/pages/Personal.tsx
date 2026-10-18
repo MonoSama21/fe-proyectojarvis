@@ -773,7 +773,7 @@ const Personal = () => {
             <Sidebar />
             <Header />
 
-            <main className="ml-0 md:ml-[220px] pt-16">
+            <main className="dashboard-main pt-16">
                 <div className="p-6">
 
                     {/* Encabezado */}

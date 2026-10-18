@@ -90,7 +90,7 @@ const Configuracion = () => {
             <Sidebar />
             <Header />
 
-            <main className="ml-0 md:ml-[220px] pt-16 h-screen overflow-hidden">
+            <main className="dashboard-main pt-16 h-screen overflow-hidden">
                 <div className="h-[calc(100vh-4rem)] flex flex-col p-5 gap-4">
 
                     {/* Header de página */}
