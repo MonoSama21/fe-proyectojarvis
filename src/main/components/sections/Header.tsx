@@ -20,7 +20,7 @@ const Header: React.FC = () => {
             {/* Desktop */}
             <div className="header-left">
                 <span className="header-title">
-                    Sistema de Control de Ventas y Inventario
+                    Sistema de Control de Ventas y Finanzas 360
                 </span>
             </div>
 

@@ -13,13 +13,13 @@ body.sidebar-collapsed {
 .sidebar-desktop {
   display: none;
   width: var(--sidebar-width);
-  min-height: 100vh;
+  height: 100vh;
   flex-direction: column;
   position: fixed;
   left: 0;
   top: 0;
   z-index: 40;
-  background: rgba(147, 192, 10, 1);
+  background: rgba(11, 117, 243);
   transition: width .25s ease, box-shadow .2s ease;
   overflow: hidden;
   background-image: url('../../../public/assets/slide.svg');
@@ -108,9 +108,12 @@ body.sidebar-collapsed {
 }
 
 .sidebar-logo {
-  width: 7.5rem;
-  height: 7.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0.5rem;
   object-fit: contain;
+  background: white;
+  border-radius: 20%;
   transition: width .25s ease, height .25s ease;
 }
 
@@ -196,7 +199,7 @@ body.sidebar-collapsed {
 }
 
 .sidebar-nav-link.active {
-  background: rgba(125, 159, 21, 1);
+  background: rgb(9, 82, 172);
   color: rgb(255, 255, 255);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   font-weight: 700;
@@ -383,4 +386,104 @@ body.sidebar-collapsed {
 
 .sidebar-nav::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.25);
+}
+
+/* Etiquetas para separar grupos de opciones */
+.sidebar-nav-section {
+  list-style: none;
+  margin: 24px 0 8px;
+  padding: 0 12px;
+}
+
+.sidebar-nav-section:first-child {
+  margin-top: 0;
+}
+
+.sidebar-nav-section-label {
+  display: block;
+  color: rgb(255, 255, 255);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+/* Evitar que los textos largos se corten */
+.sidebar-nav-link {
+  min-width: 0;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.sidebar-nav-icon {
+  flex-shrink: 0;
+}
+
+.sidebar-nav-text {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.35;
+}
+
+/* Eliminar el encabezado cuando el sidebar está contraído */
+.sidebar-desktop.collapsed .sidebar-nav-section {
+  padding: 0;
+  margin: 16px 0 8px;
+  text-align: center;
+}
+
+.sidebar-desktop.collapsed .sidebar-nav-section-label {
+  font-size: 8px;
+  letter-spacing: 0;
+  overflow: hidden;
+}
+
+/* Ajustar el espaciado de opciones con nombres largos */
+.sidebar-nav-list {
+  gap: 6px;
+}
+
+.sidebar-nav-link {
+  padding: 10px 8px;
+  gap: 8px;
+}
+
+.sidebar-nav-text {
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+/* Mantener los iconos centrados al contraer el menú */
+.sidebar-desktop.collapsed .sidebar-nav-text {
+  flex: 0 0 0;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* Ajustes del sidebar contraído */
+.sidebar-desktop.collapsed .sidebar-nav-section {
+  display: none;
+}
+
+/* Mantener los iconos pequeños y centrados */
+.sidebar-desktop.collapsed .sidebar-nav-link {
+  justify-content: center;
+  gap: 0;
+  padding: 10px 0;
+}
+
+.sidebar-desktop.collapsed .sidebar-nav-icon {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Ocultar completamente los textos */
+.sidebar-desktop.collapsed .sidebar-nav-text {
+  display: none;
 }

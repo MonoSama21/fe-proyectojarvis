@@ -21,7 +21,7 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  background: rgba(147, 192, 10, 0.32);
+  background: rgba(2, 50, 153, 0.32);
 }
 
 @media (min-width: 768px) {
@@ -53,7 +53,7 @@
 }
 
 .login-title {
-  color: rgba(147, 192, 10, 1);
+  color: rgba(11, 117, 243);
   font-weight: 700;
   font-size: 2.25rem;
   line-height: 1.2;
@@ -187,7 +187,7 @@
 }
 
 .login-header-text {
-  color: rgba(147, 192, 10, 1);
+  color: rgb(11, 117, 243);
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.05em;
@@ -197,7 +197,7 @@
 .login-header-title {
   font-size: 2.875rem;
   font-weight: 800;
-  color: rgba(147, 192, 10, 1);
+  color: rgb(11, 117, 243);
   letter-spacing: 0.08em;
   margin-bottom: 8px;
   font-family: 'Poppins', semibold;
@@ -276,14 +276,14 @@
 .login-submit-btn {
   width: 100%;
   padding: 14px 16px;
-  background: rgba(147, 192, 10, 1);
+  background: rgb(11, 117, 243);
   color: white;
   font-weight: 700;
   border-radius: 0.75rem;
   border: none;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 10px 15px -3px rgba(30, 64, 175, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(64, 99, 212, 0.3);
   font-size: 0.875rem;
   letter-spacing: 0.05em;
   margin-top: 8px;

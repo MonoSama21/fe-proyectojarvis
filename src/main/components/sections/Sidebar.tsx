@@ -8,6 +8,7 @@ interface SidebarOption {
     label: string;
     icon: React.ReactNode;
     subMenus?: { to: string; label: string }[];
+    section?: string;
 }
 
 const Sidebar = () => {
@@ -33,88 +34,170 @@ const Sidebar = () => {
     const optionsSidebar: SidebarOption[] = [
         {
              to: "/dashboard/home",
-             label: "Home",
+             section: "Inicio",
+             label: "Inicio",
              icon: (
                  <img
                     src="../../assets/icon_sidebar/home.svg"
-                    alt="Home"
+                    alt="Inicio"
                     className="sidebar-nav-icon"
                  />
              )
          },
         {
             to: "/dashboard/carta",
-            label: "Carta",
+            section: "Dirección",
+            label: "Tablero financiero",
             icon: (
                  <img
                     src="../../assets/icon_sidebar/carta.svg"
-                    alt="Carta"
+                    alt="Tablero financiero"
                     className="sidebar-nav-icon"
                  />
             )
         },
           {
             to: "/dashboard/punto-venta",
-            label: "Punto de Venta",
+            label: "Estado de resultados",
             icon: (
                 <img
                     src="../../assets/icon_sidebar/punto_venta.svg"
-                    alt="Punto de Venta"
+                    alt="Estado de resultados"
                     className="sidebar-nav-icon"
                  />
             )
         },
         {
             to: "/dashboard/pedidos",
-            label: "Pedidos",
+            label: "Rentabilidad por programa",
             icon: (
                <img
                     src="../../assets/icon_sidebar/pedidos.svg"
-                    alt="Pedidos"
+                    alt="Rentabilidad por programa"
                     className="sidebar-nav-icon"
                  />
             )
         },
            {
             to: "/dashboard/caja",
-            label: "Caja",
+            label: "Flujo y proyección 12 meses",
             icon: (
                <img
                     src="../../assets/icon_sidebar/caja.svg"
-                    alt="Caja"
+                    alt="Flujo y proyección 12 meses"
                     className="sidebar-nav-icon"
                  />
             )
         },
         {
             to: "/dashboard/inventario",
-            label: "Inventario",
+            section: "Operación",
+            label: "Ventas y matrículas",
             icon: (
                 <img
                     src="../../assets/icon_sidebar/inventario.svg"
-                    alt="Inventario"
+                    alt="Ventas y matrículas"
                     className="sidebar-nav-icon"
                  />
             )
         },
                 {
             to: "/dashboard/reportes",
-            label: "Reportes",
+            label: "Cobros y verificación",
             icon: (
                   <img
                     src="../../assets/icon_sidebar/reportes.svg"
-                    alt="Reportes"
+                    alt="Cobros y verificación"
+                    className="sidebar-nav-icon"
+                 />
+            )
+        },
+        {
+            to: "/dashboard/administrar",
+            label: "Costos y gastos",
+            icon: (
+                  <img
+                    src="../../assets/icon_sidebar/administrar.svg"
+                    alt="Costos y gastos"
                     className="sidebar-nav-icon"
                  />
             )
         },
                 {
             to: "/dashboard/administrar",
-            label: "Administrar",
+            label: "Obligaciones y pasivos",
             icon: (
                   <img
                     src="../../assets/icon_sidebar/administrar.svg"
-                    alt="Administrar"
+                    alt="Obligaciones y pasivos"
+                    className="sidebar-nav-icon"
+                 />
+            )
+        },
+                {
+            to: "/dashboard/administrar",
+            label: "Cuenta y caja",
+            icon: (
+                  <img
+                    src="../../assets/icon_sidebar/administrar.svg"
+                    alt="Cuenta y caja"
+                    className="sidebar-nav-icon"
+                 />
+            )
+        },
+        {
+            to: "/dashboard/administrar",
+            label: "Registro diario",
+            icon: (
+                  <img
+                    src="../../assets/icon_sidebar/administrar.svg"
+                    alt="Registro diario"
+                    className="sidebar-nav-icon"
+                 />
+            )
+        },
+        {
+            to: "/dashboard/administrar",
+            section: "Comercial",
+            label: "Reporte comercial diario",
+            icon: (
+                  <img
+                    src="../../assets/icon_sidebar/administrar.svg"
+                    alt="Reporte comercial diario"
+                    className="sidebar-nav-icon"
+                 />
+            )
+        },
+        {
+            to: "/dashboard/administrar",
+            section: "Sistema",
+            label: "Proramas educativos",
+            icon: (
+                  <img
+                    src="../../assets/icon_sidebar/administrar.svg"
+                    alt="Proramas educativos"
+                    className="sidebar-nav-icon"
+                 />
+            )
+        },
+        {
+            to: "/dashboard/administrar",
+            label: "Parámetros y políticas",
+            icon: (
+                  <img
+                    src="../../assets/icon_sidebar/administrar.svg"
+                    alt="Parámetros y políticas"
+                    className="sidebar-nav-icon"
+                 />
+            )
+        },
+        {
+            to: "/dashboard/administrar",
+            label: "Datos, respaldo y auditoría",
+            icon: (
+                  <img
+                    src="../../assets/icon_sidebar/administrar.svg"
+                    alt="Datos, respaldo y auditoría"
                     className="sidebar-nav-icon"
                  />
             )
@@ -153,7 +236,7 @@ const Sidebar = () => {
                     <img
                         id="logo-institucional"
                         data-testid="institutional-logo"
-                        src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781902674/JUGUERIA_ROSITA_wok9ft.png"
+                        src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1792340600/Blue_Minimalist_Technology_Cube_Logo_4_zbzbes.png"
                         alt="Logo"
                         className="sidebar-logo"
                     />
@@ -163,23 +246,35 @@ const Sidebar = () => {
             {/* Navegación */}
             <nav className="sidebar-nav">
                 <ul className="sidebar-nav-list">
-                    {opcionesVisibles.map((option, index) => {
-                        const menuId = option.label.toLowerCase().replace(/\s+/g, '-');
-                        const isActive = option.to && location.pathname === option.to;
-
-                        return (
-                            <li key={index} className="sidebar-nav-item">
-                                <Link
-                                    to={option.to!}
-                                    id={`menu-${menuId}`}
-                                    data-testid={`menu-${menuId}`}
-                                    className={`sidebar-nav-link ${isActive ? 'active' : ''}`}
-                                >
-                                    {option.icon}
-                                    <span className="sidebar-nav-text">{option.label}</span>
-                                </Link>
+                   {opcionesVisibles.map((option, index) => {
+                    const menuId = option.label.toLowerCase().replace(/\s+/g, '-');
+                    const isActive = option.to && location.pathname === option.to;
+                    return (
+                        <React.Fragment key={menuId}>
+                        {option.section && (
+                            <li className="sidebar-nav-section">
+                            <span className="sidebar-nav-section-label">
+                                {option.section}
+                            </span>
                             </li>
-                        );
+                        )}
+
+                        <li className="sidebar-nav-item">
+                            <Link
+                            to={option.to!}
+                            id={`menu-${menuId}`}
+                            data-testid={`menu-${menuId}`}
+                            className={`sidebar-nav-link ${isActive ? 'active' : ''}`}
+                            title={collapsed ? option.label : undefined}
+                            >
+                            {option.icon}
+                            <span className="sidebar-nav-text">
+                                {option.label}
+                            </span>
+                            </Link>
+                        </li>
+                        </React.Fragment>
+                    );
                     })}
                 </ul>
             </nav>

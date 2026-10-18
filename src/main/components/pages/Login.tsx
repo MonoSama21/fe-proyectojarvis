@@ -53,8 +53,9 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
     <div
       className="login-container"
       style={{
-        backgroundImage: `url('https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781903101/FONDO_GROCIO_bdpmwn.jpg')`,
-        backgroundPosition: '-800px center'
+        backgroundImage: `url('https://res.cloudinary.com/dvrsdqsl1/image/upload/v1792341251/1787592353147_nneqb2.jpg')`,
+        backgroundSize: '50% auto',
+        backgroundRepeat: 'no-repeat'
       }}
     >
       <Footer />
@@ -62,12 +63,12 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
       <div className="login-left-panel">
         <div className="login-left-content">
           <img 
-            src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781902674/JUGUERIA_ROSITA_wok9ft.png" 
-            alt="Logo UGEL" 
+            src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1792340600/Blue_Minimalist_Technology_Cube_Logo_4_zbzbes.png" 
+            alt="Logo APEM" 
             className="login-logo" 
           />
           <h1 className="login-title">
-            SISTEMA DE CONTROL DE VENTAS Y INVENTARIO
+            SISTEMA DE CONTROL 360 - APEM
           </h1>
           {/*   
           <p className="login-subtitle">
@@ -98,11 +99,11 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
           <div className="login-header">
             <div className="login-header-brand">
               <img 
-                src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781902674/JUGUERIA_ROSITA_wok9ft.png" 
+                src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1792340600/Blue_Minimalist_Technology_Cube_Logo_4_zbzbes.png" 
                 alt="Logo" 
                 className="login-header-logo" 
               />
-              <span className="login-header-text">RESTAURANTE JUGUERÍA ROSITA</span>
+              <span className="login-header-text">SISTEMA DE CONTROL 360</span>
             </div>
             <h2 className="login-header-title">BIENVENIDO</h2>
             <p className="login-header-subtitle">Ingresa tus credenciales para acceder al sistema</p>
