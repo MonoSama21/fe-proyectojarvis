@@ -21,7 +21,7 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
     setError(null);
 
     try {
-      const response = await axios.post(import.meta.env.VITE_APIGATEWAY_URL + "/usuarios/login", {
+      const response = await axios.post(import.meta.env.MONOLITO_URL + "/usuarios/login", {
         email,
         password
       });
