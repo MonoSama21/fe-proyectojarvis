@@ -25,7 +25,7 @@ const Home = () => {
                         {/* Encabezado de bienvenida */}
                         <div className="bg-gradient-to-r from-blue-900 to-blue-700 px-16 py-10 text-white text-center">
                             <h1 className="text-2xl md:text-4xl font-extrabold tracking-wide drop-shadow mb-3" id="welcome-title">
-                                BIENVENIDO {displayName.toUpperCase()} — INDRA GROUP
+                                BIENVENIDO {displayName.toUpperCase()} — CONTROL360
                             </h1>
                             <p className="text-blue-200 text-base md:text-lg font-medium" id="system-description">
                                 Controla tus ventas y inventario de tu negocio
@@ -37,7 +37,7 @@ const Home = () => {
                         <div className="p-6 md:p-8">
                             <div className="relative w-full rounded-xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 object-cover" style={{ height: '550px' }}>
                                 <img
-                                    src="https://res.cloudinary.com/dvrsdqsl1/image/upload/v1781903101/FONDO_GROCIO_bdpmwn.jpg"
+                                    src="https://cdn.pixabay.com/photo/2019/04/07/23/11/digital-marketing-4111002_1280.jpg"
                                     alt="Foto de la UGEL Chincha"
                                     className="w-full h-full object-cover object-[center_50%]"
                                     

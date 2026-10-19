@@ -21,7 +21,12 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
     setError(null);
 
     try {
-      const response = await axios.post(import.meta.env.MONOLITO_URL + "/usuarios/login", {
+      const monolitoUrl = import.meta.env.VITE_MONOLITO_URL;
+      if (!monolitoUrl) {
+        throw new Error('La variable de entorno VITE_MONOLITO_URL no está configurada');
+      }
+
+      const response = await axios.post(`${monolitoUrl.replace(/\/$/, '')}/usuarios/login`, {
         email,
         password
       });
