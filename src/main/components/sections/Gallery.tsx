@@ -1,15 +1,21 @@
 import { motion } from 'framer-motion'
-import { Image } from 'lucide-react'
+import couplePhoto from '../../assets/img/foto.png'
+import sunsetPhoto from '../../assets/img/mylene2401-couple-8273974_1280.jpg'
+import coupleIllustration from '../../assets/img/pareja-ilustracion.png'
 
 export const Gallery = () => {
   // Placeholder para imágenes - puedes reemplazar con imágenes reales
-  const images = Array(6).fill(null).map((_, i) => ({
-    id: i + 1,
-    alt: `Momento especial ${i + 1}`,
-  }))
+  const images = [
+    { id: 1, alt: 'Vivian y Dieter', source: couplePhoto },
+    { id: 2, alt: 'Un momento especial', source: sunsetPhoto },
+    { id: 3, alt: 'Nuestra historia', source: coupleIllustration },
+    { id: 4, alt: 'Recuerdos compartidos', source: couplePhoto },
+    { id: 5, alt: 'Juntos para siempre', source: sunsetPhoto },
+    { id: 6, alt: 'El comienzo de una vida', source: coupleIllustration },
+  ]
 
   return (
-    <section className="py-24 px-4 bg-gradient-to-br from-gold-50 via-white to-rose-50">
+    <section className="home-section home-gallery bg-gradient-to-br from-gold-50 via-white to-rose-50 px-4 py-24">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -38,10 +44,11 @@ export const Gallery = () => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="relative aspect-square rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group"
             >
-              {/* Placeholder - reemplaza con imágenes reales */}
-              <div className="w-full h-full bg-gradient-to-br from-rose-200 via-gold-100 to-rose-100 flex items-center justify-center">
-                <Image className="w-20 h-20 text-white/50 group-hover:scale-110 transition-transform duration-300" />
-              </div>
+              <img
+                src={image.source}
+                alt={image.alt}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                 <p className="text-white p-4 font-serif text-lg">{image.alt}</p>
               </div>

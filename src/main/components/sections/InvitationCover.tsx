@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import couplePhoto from '../../assets/img/logo.jpeg'
+import couplePhoto from '../../assets/img/mylene2401-couple-8273974_1280.jpg'
 import sunsetPhoto from '../../assets/img/mylene2401-couple-8273974_1280.jpg'
 import coupleIllustration from '../../assets/img/pareja-ilustracion.png'
 
@@ -16,7 +16,7 @@ export const InvitationCover = ({ onOpen }: InvitationCoverProps) => {
     }
 
     setIsOpening(true)
-    window.setTimeout(onOpen, 7000)
+    window.setTimeout(onOpen, 4000)
   }
 
   return (

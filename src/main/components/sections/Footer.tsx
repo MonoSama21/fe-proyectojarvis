@@ -2,7 +2,7 @@ import { Heart } from 'lucide-react'
 
 export const Footer = () => {
   return (
-    <footer className="bg-gradient-to-br from-rose-900 to-rose-800 text-white py-12 px-4">
+    <footer className="home-section home-footer bg-gradient-to-br from-rose-900 to-rose-800 px-4 py-12 text-white">
       <div className="max-w-4xl mx-auto text-center">
         <Heart className="w-12 h-12 mx-auto mb-6 text-rose-300 animate-pulse" />
         

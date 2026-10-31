@@ -62,12 +62,12 @@ body {
 }
 
 .invitation-cover--opening {
-  animation: invitation-cover-exit 700ms cubic-bezier(0.65, 0, 0.35, 1) 6.3s forwards;
+  animation: invitation-cover-exit 700ms cubic-bezier(0.65, 0, 0.35, 1) 3.3s forwards;
 }
 
 .invitation-cover--opening .invitation-cover__ornament,
 .invitation-cover--opening .invitation-cover__ornament + div {
-  animation: invitation-content-exit 650ms ease 5.65s forwards;
+  animation: invitation-content-exit 650ms ease 3.35s forwards;
 }
 
 .invitation-cover::before,
@@ -427,6 +427,220 @@ body {
   .home-content {
     animation-duration: 1ms;
     transition-duration: 1ms;
+  }
+}
+
+.home-content {
+  color: #4b463d;
+  background: #f5f1e8;
+}
+
+.home-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #4b463d;
+  background-color: #f5f1e8;
+  background-image:
+    linear-gradient(rgba(250, 248, 240, 0.78), rgba(250, 248, 240, 0.78)),
+    url('/assets/fondocarta.png');
+  background-position: center;
+  background-size: cover;
+}
+
+.home-section::before {
+  position: absolute;
+  inset: 1rem;
+  z-index: -1;
+  border: 1px solid rgba(126, 145, 105, 0.28);
+  content: '';
+  pointer-events: none;
+}
+
+.home-section h2 {
+  color: #4d633d;
+  font-family: 'Alex Brush', cursive;
+  font-size: clamp(3.2rem, 8vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.home-section h3 {
+  color: #4d633d;
+  font-family: 'Alex Brush', cursive;
+  font-weight: 400;
+}
+
+.home-section p,
+.home-section label,
+.home-section legend,
+.home-section input,
+.home-section textarea {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.home-hero {
+  min-height: 100dvh;
+  background-image:
+    linear-gradient(rgba(250, 248, 240, 0.5), rgba(250, 248, 240, 0.5)),
+    url('/assets/fondocarta.png');
+}
+
+.home-hero__glow {
+  opacity: 0.18;
+}
+
+.home-hero h1 {
+  color: #2e1f0f;
+  font-family: 'Alex Brush', cursive;
+  font-size: clamp(4.5rem, 12vw, 8.5rem);
+  font-weight: 400;
+}
+
+.home-hero h2 {
+  color: #4d633d;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.home-hero p {
+  color: #5e5647;
+}
+
+.home-hero a {
+  border: 1px solid #718b60;
+  border-radius: 0.2rem;
+  background: #7d996a;
+  box-shadow: 0 0.8rem 1.8rem rgba(54, 53, 40, 0.18);
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-details .grid > div,
+.home-details > div > div:last-child {
+  border: 1px solid rgba(126, 145, 105, 0.42);
+  border-radius: 0.2rem;
+  background: rgba(253, 251, 244, 0.82);
+  box-shadow: 0 1rem 2rem rgba(65, 63, 48, 0.12);
+}
+
+.home-details .grid > div > div {
+  border-radius: 999px;
+  background: #e4eadc;
+}
+
+.home-details .grid > div svg {
+  color: #718b60;
+}
+
+.home-details .grid > div p,
+.home-details > div > div:last-child p {
+  color: #5e5647;
+}
+
+.home-story {
+  background-image:
+    linear-gradient(rgba(246, 243, 234, 0.72), rgba(246, 243, 234, 0.72)),
+    url('/assets/fondocarta.png');
+}
+
+.home-story > div > div:last-child {
+  border: 1px solid rgba(126, 145, 105, 0.4);
+  border-radius: 0.2rem;
+  background: rgba(253, 251, 244, 0.9);
+  box-shadow: 0 1rem 2.5rem rgba(65, 63, 48, 0.14);
+}
+
+.home-story h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.home-story .prose svg {
+  color: #8c9f79;
+}
+
+.home-timeline {
+  background-image:
+    linear-gradient(rgba(250, 248, 240, 0.68), rgba(250, 248, 240, 0.68)),
+    url('/assets/fondocarta.png');
+}
+
+.home-timeline .relative > div:last-child > div {
+  border: 1px solid rgba(126, 145, 105, 0.4);
+  border-radius: 0.2rem;
+  background: rgba(253, 251, 244, 0.86);
+  box-shadow: 0 0.8rem 1.8rem rgba(65, 63, 48, 0.12);
+}
+
+.home-timeline .relative > div:last-child > div p:first-child {
+  color: #718b60;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.home-gallery {
+  background-image:
+    linear-gradient(rgba(246, 243, 234, 0.7), rgba(246, 243, 234, 0.7)),
+    url('/assets/fondocarta.png');
+}
+
+.home-gallery .grid > div {
+  border: 0.35rem solid #fdfbf4;
+  border-radius: 0.2rem;
+  box-shadow: 0 0.8rem 1.8rem rgba(65, 63, 48, 0.2);
+}
+
+.home-rsvp {
+  background-image:
+    linear-gradient(rgba(250, 248, 240, 0.76), rgba(250, 248, 240, 0.76)),
+    url('/assets/fondocarta.png');
+}
+
+.home-rsvp form {
+  border: 1px solid rgba(126, 145, 105, 0.42);
+  border-radius: 0.2rem;
+  background: rgba(253, 251, 244, 0.9);
+  box-shadow: 0 1rem 2.5rem rgba(65, 63, 48, 0.14);
+}
+
+.home-rsvp input,
+.home-rsvp textarea,
+.home-rsvp label.flex {
+  border-color: rgba(126, 145, 105, 0.45);
+  border-radius: 0.2rem;
+  background: #fffef9;
+}
+
+.home-rsvp button {
+  border-radius: 0.2rem;
+  background: #7d996a;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-footer {
+  background:
+    linear-gradient(rgba(77, 99, 61, 0.95), rgba(77, 99, 61, 0.95)),
+    url('/assets/fondocarta.png');
+}
+
+.home-footer h3 {
+  color: #f5f1e8;
+  font-size: clamp(3rem, 8vw, 5rem);
+}
+
+@media (max-width: 640px) {
+  .home-section::before {
+    inset: 0.6rem;
+  }
+
+  .home-section h2 {
+    font-size: clamp(3rem, 15vw, 4.5rem);
   }
 }
 

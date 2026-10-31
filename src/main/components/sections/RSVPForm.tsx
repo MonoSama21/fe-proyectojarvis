@@ -24,7 +24,7 @@ export const RSVPForm = () => {
   }
 
   return (
-    <section id="rsvp" className="bg-white px-4 py-24">
+    <section id="rsvp" className="home-section home-rsvp bg-white px-4 py-24">
       <div className="mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

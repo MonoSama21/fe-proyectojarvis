@@ -41,7 +41,7 @@ export const Timeline = () => {
   ]
 
   return (
-    <section className="py-24 px-4 bg-white">
+    <section className="home-section home-timeline bg-white px-4 py-24">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
