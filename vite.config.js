@@ -3,10 +3,27 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import postcssOklabFunction from '@csstools/postcss-oklab-function'
 import { babel } from '@rollup/plugin-babel'
+import { env } from 'node:process'
+
+function geminiApi() {
+  return {
+    name: 'gemini-api',
+    configureServer(server) {
+      server.middlewares.use('/api/gemini', async (request, response, next) => {
+        try {
+          const { handleChat } = await server.ssrLoadModule('/src/main/services/gemini/route.ts')
+          await handleChat(request, response, env.GEMINI_API_KEY)
+        } catch (error) {
+          next(error)
+        }
+      })
+    }
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), geminiApi()],
   build: {
     // Transpila ?. ?? async/await a código compatible con Chrome 49+ (Android 5)
     target: 'es2015',

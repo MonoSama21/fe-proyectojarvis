@@ -1,16 +1,19 @@
-# React + Vite
+# JARVIS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Chat con Gemini
 
-Currently, two official plugins are available:
+1. Configura `GEMINI_API_KEY` en el archivo `.env` de la raíz con una clave de Google AI Studio. No uses el prefijo `VITE_` para la clave.
+2. Opcionalmente, configura `GEMINI_MODEL` con un modelo disponible para tu clave. El valor predeterminado es `gemini-3.5-flash-lite`.
+3. Ejecuta `npm run dev`, abre la dirección indicada por Vite y envía un mensaje desde el chat. Reinicia Vite cuando cambies la configuración.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+El navegador envía la conversación a `/api/gemini`; el servidor conserva la clave y llama a Gemini. El historial se mantiene mientras el chat esté abierto y se reinicia al seleccionar «Nuevo chat» o recargar la página. En Vercel, configura las mismas variables de entorno para el servidor y vuelve a desplegar.
 
-## React Compiler
+Para conversar por voz, pulsa «Activar voz», permite el acceso al micrófono y habla. El navegador transcribe y envía el mensaje; la respuesta se lee en voz alta. Usa «Hablar» para el siguiente mensaje y «Desactivar voz» para detener la función. Requiere un navegador compatible, como Chrome o Edge, y HTTPS o localhost. Según el navegador, el reconocimiento puede enviar el audio a un servicio externo.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Si una respuesta no se reproduce automáticamente o quieres volver a escucharla, usa el botón «Escuchar» debajo de ella. Comprueba también el volumen, la salida de audio y que la pestaña no esté silenciada.
 
-## Expanding the ESLint configuration
+La lógica de Gemini está en `src/main/services/gemini/route.ts`; `api/gemini.ts` la expone en Vercel y el middleware de Vite la expone durante el desarrollo local.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Edita `src/main/services/gemini/system-instruction.md` para cambiar las instrucciones del asistente. Los cambios se leen en cada solicitud local; en Vercel debes volver a desplegar. No incluyas credenciales ni datos sensibles en el archivo.
+
+Para probar la carga de instrucciones sin consumir la API, ejecuta `node --test src/main/services/gemini/instruction.test.mjs`.
