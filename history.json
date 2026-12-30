@@ -1,11 +1,11 @@
 [
   {
-    "id": "52608368890",
-    "runNumber": 2,
+    "id": "52828838693",
+    "runNumber": 3,
     "tag": "@DailyTest",
     "ambiente": "certificacion",
-    "date": "2026-12-29T20:35:08Z",
-    "dateFormatted": "29/12/2026 20:35",
+    "date": "2026-12-30T23:57:38Z",
+    "dateFormatted": "30/12/2026 23:57",
     "total": 0,
     "passed": 0,
     "failed": 0,
@@ -16,7 +16,7 @@
     "commit": "a4e601a38ecde3fd27f5f9e64b081172188c2f1b",
     "commitShort": "a4e601a",
     "actor": "MonoSama21",
-    "reportUrl": "https://MonoSama21.github.io/fe-proyectojarvis/reports/52608368890",
-    "actionsUrl": "https://github.com/MonoSama21/fe-proyectojarvis/actions/runs/52608368890"
+    "reportUrl": "https://MonoSama21.github.io/fe-proyectojarvis/reports/52828838693",
+    "actionsUrl": "https://github.com/MonoSama21/fe-proyectojarvis/actions/runs/52828838693"
   }
 ]
